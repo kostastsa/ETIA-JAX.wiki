@@ -1,10 +1,12 @@
-# DAGMA
 <!-- meta
+title: DAGMA
 kind: algorithm
 jax: no
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Continuous optimization](Family-Continuous-Optimization) · ETIA-JAX: no · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 Continuous structure learning with a log-determinant acyclicity function.
 
-This entry is a stub in the family [[Continuous optimization|Family-Continuous-Optimization]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

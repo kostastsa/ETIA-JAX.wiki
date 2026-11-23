@@ -1,9 +1,11 @@
-# d-separation
 <!-- meta
+title: d-separation
 kind: concept
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: concept · [Foundations](Foundations) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

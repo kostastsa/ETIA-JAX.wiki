@@ -1,11 +1,13 @@
-# LPCMCI
 <!-- meta
+title: LPCMCI
 kind: algorithm
 group: Tigramite
 jax: done (increment 6, `etia_jax.search.lpcmci.lpcmci`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Time series](Family-Time-Series) · Tigramite · ETIA-JAX: done (increment 6) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 Latent PCMCI: a time-series search that permits latent confounders.
 
-This entry is a stub in the family [[Time series|Family-Time-Series]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

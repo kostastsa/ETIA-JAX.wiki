@@ -1,11 +1,13 @@
-# Zhang orientation rules
 <!-- meta
+title: Zhang orientation rules
 kind: procedure
 group: Orientation rules
 jax: done (increment 4, `etia_jax.graphs.orientation.fci_orient`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: procedure · [Foundations](Foundations) · Orientation rules · ETIA-JAX: done (increment 4) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

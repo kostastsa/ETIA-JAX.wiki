@@ -1,10 +1,12 @@
-# SAM
 <!-- meta
+title: SAM
 kind: algorithm
 jax: in progress (increment 7, `etia_jax.search.sam.sam`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Continuous optimization](Family-Continuous-Optimization) · ETIA-JAX: in progress (increment 7) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 Structural agnostic modeling: adversarial training of one generator per variable with a sparse and acyclic graph.
 
-This entry is a stub in the family [[Continuous optimization|Family-Continuous-Optimization]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

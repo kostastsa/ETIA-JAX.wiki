@@ -1,10 +1,12 @@
-# PC
 <!-- meta
+title: PC
 kind: algorithm
 jax: done (increment 3, `etia_jax.search.pc`)
 text: draft
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 3) · draft</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -13,8 +15,6 @@ review: unchecked
 ## Summary
 
 Find the skeleton with CI tests, orient the unshielded colliders, then apply the Meek rules. The output is a CPDAG.
-
-PC is a member of the family [[Constraint-based search|Family-Constraint-Based]].
 
 ## Assumptions
 

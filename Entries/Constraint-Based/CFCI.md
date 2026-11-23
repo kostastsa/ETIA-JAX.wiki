@@ -1,10 +1,12 @@
-# CFCI
 <!-- meta
+title: CFCI
 kind: algorithm
 jax: done (increment 4, `etia_jax.search.fci.cfci`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 4) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 Conservative FCI: the conservative collider rule of CPC in FCI.
 
-This entry is a stub in the family [[Constraint-based search|Family-Constraint-Based]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

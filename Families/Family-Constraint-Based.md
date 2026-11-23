@@ -1,4 +1,6 @@
-# Family: Constraint-based search
+<!-- meta
+title: Constraint-based search
+-->
 
 ## Summary
 

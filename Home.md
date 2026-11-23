@@ -1,5 +1,3 @@
-# ETIA-JAX wiki
-
 This wiki is an inventory of the algorithms and concepts of causal discovery and causal inference. It has four uses:
 
 1. **Reference.** Each entry gives a description, pseudo-code, the properties and the references (papers and books).

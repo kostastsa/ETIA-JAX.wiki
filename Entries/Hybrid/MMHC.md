@@ -1,10 +1,12 @@
-# MMHC
 <!-- meta
+title: MMHC
 kind: algorithm
 jax: no
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Hybrid search](Family-Hybrid) · ETIA-JAX: no · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 Max-min hill climbing: MMPC finds the skeleton, then a hill-climbing search orients it.
 
-This entry is a stub in the family [[Hybrid search|Family-Hybrid]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

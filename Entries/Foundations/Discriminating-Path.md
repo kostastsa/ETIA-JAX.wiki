@@ -1,10 +1,12 @@
-# Discriminating path
 <!-- meta
+title: Discriminating path
 kind: concept
 group: Orientation rules
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: concept · [Foundations](Foundations) · Orientation rules · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

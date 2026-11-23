@@ -1,11 +1,13 @@
-# Conditional Gaussian score
 <!-- meta
+title: Conditional Gaussian score
 kind: score
 group: Scores
 jax: done (increment 5, `etia_jax.scores.ConditionalGaussianScore`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: score · [Scores and score-based search](Family-Score-Based) · Scores · ETIA-JAX: done (increment 5) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 The BIC score of the conditional Gaussian model for mixed data.
 
-This entry is a stub in the family [[Scores and score-based search|Family-Score-Based]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

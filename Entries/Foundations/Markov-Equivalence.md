@@ -1,10 +1,12 @@
-# Markov equivalence
 <!-- meta
+title: Markov equivalence
 kind: concept
 group: Equivalence classes
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: concept · [Foundations](Foundations) · Equivalence classes · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

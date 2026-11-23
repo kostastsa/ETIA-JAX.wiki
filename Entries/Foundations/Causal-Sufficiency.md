@@ -1,10 +1,12 @@
-# Causal sufficiency
 <!-- meta
+title: Causal sufficiency
 kind: concept
 group: Assumptions
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: concept · [Foundations](Foundations) · Assumptions · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

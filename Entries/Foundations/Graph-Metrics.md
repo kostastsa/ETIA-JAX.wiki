@@ -1,10 +1,12 @@
-# Graph metrics
 <!-- meta
+title: Graph metrics
 kind: procedure
 jax: done (increment 1, `etia_jax.graphs.metrics`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: procedure · [Foundations](Foundations) · ETIA-JAX: done (increment 1) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

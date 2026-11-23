@@ -1,4 +1,6 @@
-# Family: Feature selection
+<!-- meta
+title: Feature selection
+-->
 
 ## Summary
 

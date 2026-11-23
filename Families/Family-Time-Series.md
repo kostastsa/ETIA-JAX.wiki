@@ -1,4 +1,6 @@
-# Family: Time series
+<!-- meta
+title: Time series
+-->
 
 ## Summary
 

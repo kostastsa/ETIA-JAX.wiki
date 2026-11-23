@@ -1,11 +1,13 @@
-# Fisher z test
 <!-- meta
+title: Fisher z test
 kind: CI test
 group: Gaussian
 jax: done (increment 2, `etia_jax.ci.FisherZ`)
 text: draft
 review: unchecked
 -->
+
+<sub>Tags: CI test · [Conditional independence tests](Family-CI-Tests) · Gaussian · ETIA-JAX: done (increment 2) · draft</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,8 +16,6 @@ review: unchecked
 ## Summary
 
 A test of zero partial correlation with the Fisher z transform, for linear-Gaussian data.
-
-The Fisher z test is a member of the family [[Conditional independence tests|Family-CI-Tests]].
 
 ## Assumptions
 

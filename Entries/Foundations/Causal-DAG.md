@@ -1,9 +1,11 @@
-# Causal DAG
 <!-- meta
+title: Causal DAG
 kind: concept
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: concept · [Foundations](Foundations) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

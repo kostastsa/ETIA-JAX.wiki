@@ -1,4 +1,6 @@
-# Family: Scores and score-based search
+<!-- meta
+title: Scores and score-based search
+-->
 
 ## Summary
 

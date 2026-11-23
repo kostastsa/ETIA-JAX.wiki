@@ -1,10 +1,12 @@
-# FCI
 <!-- meta
+title: FCI
 kind: algorithm
 jax: done (increment 4, `etia_jax.search.fci.fci`)
 text: draft
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 4) · draft</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -13,8 +15,6 @@ review: unchecked
 ## Summary
 
 The fast causal inference algorithm. It finds a PAG and permits latent confounders and selection bias.
-
-FCI is a member of the family [[Constraint-based search|Family-Constraint-Based]].
 
 ## Assumptions
 

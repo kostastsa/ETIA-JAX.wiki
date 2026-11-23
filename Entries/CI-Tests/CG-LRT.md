@@ -1,11 +1,13 @@
-# Conditional Gaussian LRT
 <!-- meta
+title: Conditional Gaussian LRT
 kind: CI test
 group: Mixed
 jax: done (increment 2, `etia_jax.ci`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: CI test · [Conditional independence tests](Family-CI-Tests) · Mixed · ETIA-JAX: done (increment 2) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 A likelihood-ratio test for mixed data under the conditional Gaussian model (Tetrad).
 
-This entry is a stub in the family [[Conditional independence tests|Family-CI-Tests]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

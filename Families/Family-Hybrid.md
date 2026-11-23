@@ -1,4 +1,6 @@
-# Family: Hybrid search
+<!-- meta
+title: Hybrid search
+-->
 
 ## Summary
 

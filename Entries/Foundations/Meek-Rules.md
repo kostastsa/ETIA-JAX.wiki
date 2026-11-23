@@ -1,11 +1,13 @@
-# Meek rules
 <!-- meta
+title: Meek rules
 kind: procedure
 group: Orientation rules
 jax: done (increment 3, `etia_jax.graphs.orientation.meek_rules`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: procedure · [Foundations](Foundations) · Orientation rules · ETIA-JAX: done (increment 3) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

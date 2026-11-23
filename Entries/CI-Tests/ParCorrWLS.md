@@ -1,11 +1,13 @@
-# ParCorrWLS
 <!-- meta
+title: ParCorrWLS
 kind: CI test
 group: Gaussian
 jax: done (increment 2, `etia_jax.ci.ParCorrWLS`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: CI test · [Conditional independence tests](Family-CI-Tests) · Gaussian · ETIA-JAX: done (increment 2) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 ParCorr with weighted least squares residuals, for heteroskedastic data (tigramite).
 
-This entry is a stub in the family [[Conditional independence tests|Family-CI-Tests]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

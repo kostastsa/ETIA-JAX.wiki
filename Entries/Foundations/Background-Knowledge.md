@@ -1,10 +1,12 @@
-# Background knowledge
 <!-- meta
+title: Background knowledge
 kind: procedure
 jax: done (increment 6, `etia_jax.search.knowledge`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: procedure · [Foundations](Foundations) · ETIA-JAX: done (increment 6) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

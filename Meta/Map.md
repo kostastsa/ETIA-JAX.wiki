@@ -1,5 +1,3 @@
-# Map
-
 This page shows the families of the wiki and the main relations between them. An arrow A → B means "B uses A" or "B extends A".
 
 ```mermaid

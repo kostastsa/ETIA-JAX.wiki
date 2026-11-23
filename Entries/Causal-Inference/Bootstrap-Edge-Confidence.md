@@ -1,10 +1,12 @@
-# Bootstrap edge confidence
 <!-- meta
+title: Bootstrap edge confidence
 kind: procedure
 jax: planned (increment 10)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: procedure · [Causal inference](Family-Causal-Inference) · ETIA-JAX: planned (increment 10) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 The frequency of each edge and mark over bootstrap samples, as a confidence measure.
 
-This entry is a stub in the family [[Causal inference|Family-Causal-Inference]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

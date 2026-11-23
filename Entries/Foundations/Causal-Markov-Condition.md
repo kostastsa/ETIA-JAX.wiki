@@ -1,10 +1,12 @@
-# Causal Markov condition
 <!-- meta
+title: Causal Markov condition
 kind: concept
 group: Assumptions
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: concept · [Foundations](Foundations) · Assumptions · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 

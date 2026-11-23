@@ -1,4 +1,6 @@
-# Foundations
+<!-- meta
+title: Foundations
+-->
 
 ## Summary
 

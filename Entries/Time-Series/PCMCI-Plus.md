@@ -1,11 +1,13 @@
-# PCMCI+
 <!-- meta
+title: PCMCI+
 kind: algorithm
 group: Tigramite
 jax: done (increment 6, `etia_jax.search.pcmci.pcmciplus`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Time series](Family-Time-Series) · Tigramite · ETIA-JAX: done (increment 6) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 PCMCI with contemporaneous edges and their orientation.
 
-This entry is a stub in the family [[Time series|Family-Time-Series]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

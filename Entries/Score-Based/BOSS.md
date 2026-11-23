@@ -1,11 +1,13 @@
-# BOSS
 <!-- meta
+title: BOSS
 kind: algorithm
 group: Searches
 jax: no
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Scores and score-based search](Family-Score-Based) · Searches · ETIA-JAX: no · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 Best order score search: a search over variable orders with grow-shrink trees.
 
-This entry is a stub in the family [[Scores and score-based search|Family-Score-Based]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

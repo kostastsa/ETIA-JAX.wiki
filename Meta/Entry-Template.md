@@ -1,10 +1,8 @@
-# Entry template
-
-Copy this text to a new page, or run `python3 _tools/wiki.py new` to make a stub. The [[Wiki-Guide]] gives the values of the meta data. Then run `python3 _tools/wiki.py build`. It adds the ❌ line and the status line. [[PC]] and [[FisherZ]] are examples of full entries.
+Copy this text to a new page, or run `python3 _tools/wiki.py new` to make a stub. The [[Wiki-Guide]] gives the values of the meta data. The file name is the page name. Then run `python3 _tools/wiki.py build`. It adds the tags line, the ❌ line and the status line. [[PC]] and [[FisherZ]] are examples of full entries.
 
 ````markdown
-# Full name
 <!-- meta
+title: Full name
 kind: algorithm
 group: Subgroup (optional)
 jax: done (increment N, `etia_jax.module.function`)
@@ -15,8 +13,6 @@ review: unchecked
 ## Summary
 
 One or two sentences: what the item does and what it gives.
-
-Name is a member of the family [[Family title|Family-Name]].
 
 ## Assumptions
 

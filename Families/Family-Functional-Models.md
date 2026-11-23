@@ -1,4 +1,6 @@
-# Family: Functional causal models
+<!-- meta
+title: Functional causal models
+-->
 
 ## Summary
 

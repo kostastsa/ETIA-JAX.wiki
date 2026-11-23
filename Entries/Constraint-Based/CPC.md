@@ -1,10 +1,12 @@
-# CPC
 <!-- meta
+title: CPC
 kind: algorithm
 jax: done (increment 3, `etia_jax.search.cpc`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 3) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 Conservative PC: orient a collider only when all the separating sets agree.
 
-This entry is a stub in the family [[Constraint-based search|Family-Constraint-Based]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

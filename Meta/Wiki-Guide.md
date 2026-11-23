@@ -1,5 +1,3 @@
-# Wiki guide
-
 This page tells how the wiki works and how to change it.
 
 ## Page types
@@ -18,15 +16,15 @@ GitHub uses only the file name for a link. Thus each file name must be unique in
 - Use the wiki link format: `[[Page]]` or `[[Text|Page]]`. In a table, use `[Text](Page)`, because the pipe of `[[Text|Page]]` breaks the table.
 - Link the first use of a concept in an entry to its page.
 - The folder of an entry gives its family. The family page shows all its members in a table.
-- An entry in a family folder names its family in the text, for example "PC is a member of the family [[Constraint-based search|Family-Constraint-Based]]." The lint step checks this link. An entry in `Entries/Foundations/` has no family.
+- The tags line of an entry shows its family as a link. An entry in `Entries/Foundations/` has no family, so its tag is "Foundations".
 
 ## Data of an entry
 
-The data of an entry is in an HTML comment directly under the title. GitHub does not show the comment.
+A page has no `# Title` line, because GitHub shows the page name at the top. The data of an entry is in an HTML comment at the start of the file. GitHub does not show the comment.
 
 ```markdown
-# PC
 <!-- meta
+title: PC
 kind: algorithm
 jax: done (increment 3, `etia_jax.search.pc`)
 text: draft
@@ -36,6 +34,7 @@ review: unchecked
 
 | Key | Values |
 |---|---|
+| `title` | the name in the tables and in the sidebar, for example `Fisher z test` for the page `FisherZ` |
 | `kind` | `algorithm`, `CI test`, `score`, `procedure` or `concept` |
 | `group` | optional: a subgroup in the family table, for example `Gaussian` |
 | `jax` | `done (increment N, ‹module›)`, `in progress (increment N, ‹module›)`, `planned (increment N)` or `no`. Only for the kinds that are not `concept`. |
@@ -44,7 +43,9 @@ review: unchecked
 
 **Concepts.** A concept (for example [[Causal-DAG]] or [[Faithfulness]]) is theory, so it has no ETIA-JAX status. When ETIA-JAX has code for a concept, the text names the module. A procedure (for example the [[Meek-Rules]]) is a step that algorithms use. Thus a procedure has a status.
 
-**Visible lines.** The `build` step writes two lines from these data. Do not edit them:
+**Visible lines.** The `build` step writes these lines from these data. Do not edit them:
+
+- A tags line in small font at the top: kind, family, group, ETIA-JAX status and text state. For example: <sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 3) · draft</sub>
 
 - `❌ Not reviewed.` and the review box under the title, only when nobody reviewed the entry, or when the text changed after the review.
 - `Status: …` as the first line of the "In ETIA-JAX" section, only for entries with a `jax` key.

@@ -1,10 +1,12 @@
-# LiNGAM
 <!-- meta
+title: LiNGAM
 kind: algorithm
 jax: no
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: algorithm · [Functional causal models](Family-Functional-Models) · ETIA-JAX: no · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -14,7 +16,7 @@ review: unchecked
 
 Linear non-Gaussian acyclic models: independent component analysis finds a unique DAG.
 
-This entry is a stub in the family [[Functional causal models|Family-Functional-Models]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

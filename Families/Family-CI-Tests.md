@@ -1,4 +1,6 @@
-# Family: Conditional independence tests
+<!-- meta
+title: Conditional independence tests
+-->
 
 ## Summary
 

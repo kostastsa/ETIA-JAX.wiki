@@ -1,4 +1,6 @@
-# Family: Continuous optimization
+<!-- meta
+title: Continuous optimization
+-->
 
 ## Summary
 

@@ -1,11 +1,13 @@
-# RobustParCorr
 <!-- meta
+title: RobustParCorr
 kind: CI test
 group: Gaussian
 jax: done (increment 2, `etia_jax.ci.RobustParCorr`)
 text: stub
 review: unchecked
 -->
+
+<sub>Tags: CI test · [Conditional independence tests](Family-CI-Tests) · Gaussian · ETIA-JAX: done (increment 2) · stub</sub>
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
@@ -15,7 +17,7 @@ review: unchecked
 
 ParCorr after a transform of each variable to normal scores (tigramite).
 
-This entry is a stub in the family [[Conditional independence tests|Family-CI-Tests]]. The template is in [[Entry-Template]].
+This entry is a stub. The template is in [[Entry-Template]].
 
 ## In ETIA-JAX
 

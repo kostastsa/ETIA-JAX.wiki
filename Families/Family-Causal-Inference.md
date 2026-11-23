@@ -1,4 +1,6 @@
-# Family: Causal inference
+<!-- meta
+title: Causal inference
+-->
 
 ## Summary
 
