@@ -28,7 +28,7 @@ Thus Granger causality is a special case of a CI-based approach with full condit
 
 - **No contemporaneous links.** Granger causality uses only lagged relations. Thus it cannot find instantaneous effects (Runge et al. 2023, Table 1).
 - **Causal sufficiency.** A latent common driver of X and Y can make X Granger-cause Y without a causal link.
-- **Curse of dimensionality.** The full past of all series gives large conditioning sets, and the tests lose power. [[PCMCI]] reduces the conditioning sets with its PC1 step.
+- **Many variables.** The full past of all series gives large conditioning sets. Thus the tests lose power. [[PCMCI]] reduces the conditioning sets with its PC1 step.
 
 ## References
 

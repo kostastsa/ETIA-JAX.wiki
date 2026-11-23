@@ -15,7 +15,7 @@ The assumption that no unmeasured variable is a common cause of two measured var
 
 ## Description
 
-A set $V$ of variables is **causally sufficient** for a population when each common cause of two or more variables in $V$ satisfies one of two conditions (Spirtes et al. 2000, Section 3.2, p. 22):
+Take a set $V$ of variables and a population. $V$ is **causally sufficient** when each common cause of two or more variables in $V$ satisfies one of these conditions (Spirtes et al. 2000, Section 3.2, p. 22).
 
 - it is also in $V$, or
 - it has the same value for all units of the population.

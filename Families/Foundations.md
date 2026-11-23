@@ -8,11 +8,17 @@ The graphical and probabilistic concepts that all the other families use: causal
 
 ## Shared structure
 
-This section is not written yet.
+This is not a family of algorithms. It holds the concepts and procedures that the families share:
+
+- **Graphs.** A [[Causal-DAG]] and its [[Structural-Causal-Model]]. With latent variables, a [[MAG]]. ETIA stores all graphs in one [[Graph-Encoding]].
+- **From graph to independence.** [[d-separation]] reads the conditional independences of a graph.
+- **Assumptions that connect the two.** The [[Causal-Markov-Condition]] (graph to independence), [[Faithfulness]] (independence to graph) and [[Causal-Sufficiency]] (no latent common causes).
+- **Limits of observational data.** [[Markov-Equivalence]]: different graphs can imply the same independences. A [[CPDAG]] or a [[PAG]] represents a class.
+- **Procedures that most searches use.** The [[Meek-Rules]], the [[Zhang-Orientation-Rules]] with [[Discriminating-Path]]s, [[Background-Knowledge]], and [[Graph-Metrics]] for the evaluation.
 
 ## Members
 
-The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
+The table comes from the meta data of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
 ### Assumptions
@@ -52,6 +58,11 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ## Relations to other families
 
-This section is not written yet.
+- Each search family gives one of the graph types of this page: [[Family-Constraint-Based]] and [[Family-Score-Based]] give CPDAGs and PAGs, [[Family-Continuous-Optimization]] gives weighted DAGs.
+- [[Family-CI-Tests]]: a correct CI test gives the d-separations of the graph, under the causal Markov condition and faithfulness.
 
 ## References
+
+- Spirtes, P., Glymour, C. and Scheines, R. (2000). *Causation, Prediction, and Search*, 2nd edition. MIT Press.
+- Pearl, J. (2009). *Causality: Models, Reasoning, and Inference*, 2nd edition. Cambridge University Press.
+- Zhang, J. (2008b). Causal reasoning with ancestral graphs. *Journal of Machine Learning Research* 9: 1437–1474. [JMLR](https://jmlr.org/papers/v9/zhang08a.html)
