@@ -9,6 +9,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 A test of conditional independence of discrete variables with the Pearson chi-square statistic in each stratum of Z.

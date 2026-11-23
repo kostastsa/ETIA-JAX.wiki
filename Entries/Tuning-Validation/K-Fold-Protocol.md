@@ -8,6 +8,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 The k-fold cross-validation protocol that OCT uses to evaluate a configuration.

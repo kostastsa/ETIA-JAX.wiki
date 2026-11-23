@@ -8,6 +8,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 Out-of-sample causal tuning: select the configuration whose graph gives the best predictive models of the Markov blankets.

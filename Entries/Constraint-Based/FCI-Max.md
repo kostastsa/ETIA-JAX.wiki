@@ -8,6 +8,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 FCI with the Max-P rule for the colliders.

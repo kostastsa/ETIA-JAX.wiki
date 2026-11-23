@@ -8,6 +8,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 Structural agnostic modeling: adversarial training of one generator per variable with a sparse and acyclic graph.

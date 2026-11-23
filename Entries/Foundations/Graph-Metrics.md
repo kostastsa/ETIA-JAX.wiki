@@ -8,6 +8,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 Measures of the difference between an estimated graph and the correct graph, for example the structural Hamming distance.

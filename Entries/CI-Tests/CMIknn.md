@@ -9,6 +9,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 A test of zero conditional mutual information with a k-nearest-neighbor estimator and a local permutation null (tigramite).

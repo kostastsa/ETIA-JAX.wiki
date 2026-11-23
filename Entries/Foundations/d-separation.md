@@ -7,6 +7,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 A graphical criterion that tells which conditional independences a DAG implies. m-separation extends it to MAGs.

@@ -9,6 +9,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 The rules R0 to R10 that orient the marks of a PAG. With them, FCI is complete.

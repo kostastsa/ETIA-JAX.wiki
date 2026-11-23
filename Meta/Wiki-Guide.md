@@ -46,7 +46,7 @@ review: unchecked
 
 **Visible lines.** The `build` step writes two lines from these data. Do not edit them:
 
-- `❌ Not reviewed.` under the title, only when nobody reviewed the entry, or when the text changed after the review.
+- `❌ Not reviewed.` and the review box under the title, only when nobody reviewed the entry, or when the text changed after the review.
 - `Status: …` as the first line of the "In ETIA-JAX" section, only for entries with a `jax` key.
 
 ## Sections of an entry
@@ -55,15 +55,24 @@ A `draft` or `complete` entry has these sections, in this sequence: Summary, Ass
 
 ## Review
 
-The review tells if a person checked the text of an entry.
+The review tells if a person checked the text of an entry. An entry that nobody reviewed shows a red ❌ line and a box under its title.
+
+**In the web UI**
 
 1. Read the entry. Compare the statements with the references.
-2. Correct the text if necessary.
-3. Run `python3 _tools/wiki.py check NAME --by YOURNAME` in the wiki clone. The tool writes your name, the date and the hash of the text into the `review` key.
-4. Run `python3 _tools/wiki.py build`. The ❌ line goes away.
-5. Commit and push.
+2. Click **Edit**. Correct the text if necessary.
+3. On the line `- [ ] **Reviewed.** …`, change `[ ]` to `[x]`. Then click **Save page**.
+4. The GitHub Action `wiki-review` of the main repository runs `build`. It writes your name (the author of the edit), the date and the hash of the text into the `review` key. Then the ❌ line and the box go away.
 
-The hash covers the text after the meta comment, without the generated lines. If the text changes after the review, the ❌ line comes back, and the [[Status]] page shows `❌ (stale)`. A change of the meta data (for example "planned" to "done") does not cancel a review.
+The box on the page is not clickable, because GitHub makes task-list boxes clickable only in issues and pull requests.
+
+**In the wiki clone**
+
+1. Run `git pull --rebase`.
+2. Change the box to `[x]`, or run `python3 _tools/wiki.py check NAME --by YOURNAME`.
+3. Run `python3 _tools/wiki.py build`, then commit and push.
+
+The hash covers the text after the meta comment, without the generated lines. If the text changes after the review, the ❌ line and the box come back, and the [[Status]] page shows `❌ (stale)`. A change of the meta data (for example "planned" to "done") does not cancel a review.
 
 ## Tool
 

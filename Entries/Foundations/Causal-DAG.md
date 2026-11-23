@@ -7,6 +7,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 A directed acyclic graph in which an edge X -> Y means that X is a direct cause of Y relative to the set of variables.

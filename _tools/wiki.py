@@ -34,12 +34,18 @@ does not show the comment:
   text changed after the review).
 - STATUS_LINE as the first line of the "## In ETIA-JAX" section, only for
   entries with a jax field.
-The review hash covers the text after the comment, without these two lines.
+Under REVIEW_LINE, `build` also writes BOX_LINE (a task-list box). When a
+reviewer changes it to "- [x]" and saves, the next `build` writes
+"checked by <author of the last commit of the file>, <date>, body <hash>"
+and removes both lines. A GitHub Action of the main repository runs `build`
+after each wiki edit (.github/workflows/wiki-review.yml).
+The review hash covers the text after the comment, without the generated lines.
 """
 import argparse
 import datetime
 import hashlib
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -56,6 +62,9 @@ META = re.compile(r"\A(# .+\n)<!-- meta\n(.*?)\n-->\n", re.S)
 REVIEW_LINE = {"unchecked": "❌ **Not reviewed.** A person did not check this entry yet.",
                "stale": "❌ **Not reviewed since the last change.** The text changed after the review."}
 REVIEW_LINE_RE = re.compile(r"^❌ \*\*Not reviewed[^\n]*\n\n?", re.M)
+BOX_LINE = "- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save."
+BOX_RE = re.compile(r"^- \[[ xX]\] \*\*Reviewed\.\*\*[^\n]*\n\n?", re.M)
+TICKED_RE = re.compile(r"^- \[[xX]\] \*\*Reviewed\.\*\*", re.M)
 STATUS_RE = re.compile(r"^\*\*Status:\*\*[^\n]*\n\n?", re.M)
 MDLINK = re.compile(r"\]\(([A-Za-z0-9_.-]+)(?:#[^)]*)?\)")
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
@@ -111,6 +120,7 @@ class Page:
         """The text after the meta comment, without the generated lines."""
         t = META.sub("", self.text, count=1)
         t = REVIEW_LINE_RE.sub("", t)
+        t = BOX_RE.sub("", t)
         t = STATUS_RE.sub("", t)
         return t.strip() + "\n"
 
@@ -184,11 +194,11 @@ def write_if_changed(path, text):
 
 def sync_entry(e):
     """Write the review line and the status line of an entry from its meta data."""
-    t = REVIEW_LINE_RE.sub("", e.text)
+    t = BOX_RE.sub("", REVIEW_LINE_RE.sub("", e.text))
     mm = META.match(t)
     rs = e.review_state()
     rest = t[mm.end():].lstrip("\n")
-    head = t[:mm.end()] + "\n" + (REVIEW_LINE[rs] + "\n\n" if rs in REVIEW_LINE else "")
+    head = t[:mm.end()] + "\n" + (REVIEW_LINE[rs] + "\n\n" + BOX_LINE + "\n\n" if rs in REVIEW_LINE else "")
     t = head + rest
     jax = e.meta.get("jax")
     t = STATUS_RE.sub("", t)
@@ -213,7 +223,27 @@ def member_table(entries):
     return "\n".join(rows)
 
 
+def reviewer_of(path):
+    """The author of the last commit of the file (the web editor who ticked the
+    box), or the local git user when the file has changes that are not committed."""
+    git = ["git", "-C", str(ROOT)]
+    dirty = subprocess.run(git + ["status", "--porcelain", "--", str(path)], capture_output=True, text=True).stdout
+    cmd = git + (["config", "user.name"] if dirty.strip() else ["log", "-1", "--format=%an", "--", str(path)])
+    name = subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
+    return name or "unknown"
+
+
+def apply_ticks(ps):
+    """Change each ticked review box into a review record."""
+    for e in [p for p in ps.values() if p.is_entry and TICKED_RE.search(p.text)]:
+        if e.review_state() == "checked":
+            continue
+        check(ps, e.name, reviewer_of(e.path))
+
+
 def build(ps):
+    apply_ticks(ps)
+    ps = pages()
     entries = [p for p in ps.values() if p.is_entry]
     for e in entries:
         sync_entry(e)
@@ -346,7 +376,7 @@ def check(ps, name, by):
     today = datetime.date.today().isoformat()
     value = f"checked by {by}, {today}, body {p.body_hash()}"
     p.path.write_text(re.sub(r"^review:.*$", f"review: {value}", p.text, count=1, flags=re.M))
-    print(f"{name}: {value}. Run build to remove the review line.")
+    print(f"{name}: {value}")
 
 
 def new(ps, a):

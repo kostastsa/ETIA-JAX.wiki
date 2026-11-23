@@ -9,6 +9,8 @@ review: unchecked
 
 ❌ **Not reviewed.** A person did not check this entry yet.
 
+- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+
 ## Summary
 
 A likelihood-ratio test for mixed data that embeds the discrete variables as indicators in a Gaussian model (Tetrad).
