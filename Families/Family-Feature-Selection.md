@@ -13,7 +13,7 @@ This section is not written yet.
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[FBED]] | algorithm | Forward-backward selection with early dropping. | planned (inc. 8) | stub | unchecked |
 | [[IAMB]] | algorithm | Incremental association Markov blanket: grow then shrink a candidate Markov blanket with CI tests. | no | stub | unchecked |

@@ -15,7 +15,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 <!-- members -->
 ### Assumptions
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Causal Markov condition](Causal-Markov-Condition) | concept | The assumption that each variable is independent of its non-descendants given its parents in the causal DAG. | n/a | stub | unchecked |
 | [Causal sufficiency](Causal-Sufficiency) | concept | The assumption that no unmeasured variable is a common cause of two measured variables. | n/a | stub | unchecked |
@@ -23,7 +23,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ### Equivalence classes
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[CPDAG]] | concept | The graph that represents a Markov equivalence class of DAGs: an edge is directed when all DAGs in the class agree on its direction. | done (inc. 1) | stub | unchecked |
 | [[MAG]] | concept | A maximal ancestral graph: the marginal of a DAG over the observed variables when latent and selection variables can exist. | done (inc. 1) | stub | unchecked |
@@ -32,13 +32,13 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ### Orientation rules
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Discriminating path](Discriminating-Path) | concept | A path that decides whether a node is a collider on it. Rule R4 of FCI uses it. | done (inc. 4) | stub | unchecked |
 | [Meek rules](Meek-Rules) | concept | Four rules that orient the undirected edges of a pattern so that no new collider and no directed cycle occurs. | done (inc. 3) | stub | unchecked |
 | [Zhang orientation rules](Zhang-Orientation-Rules) | concept | The rules R0 to R10 that orient the marks of a PAG. With them, FCI is complete. | done (inc. 4) | stub | unchecked |
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Background knowledge](Background-Knowledge) | concept | Required and forbidden edges, and tiers (for example time steps), that a search must obey. | done (inc. 6) | stub | unchecked |
 | [Causal DAG](Causal-DAG) | concept | A directed acyclic graph in which an edge X -> Y means that X is a direct cause of Y relative to the set of variables. | done (inc. 1) | stub | unchecked |

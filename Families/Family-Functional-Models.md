@@ -13,7 +13,7 @@ This section is not written yet.
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Additive noise model](ANM) | algorithm | Orient X - Y as X -> Y when the residual of a nonlinear regression of Y on X is independent of X. | no | stub | unchecked |
 | [[DirectLiNGAM]] | algorithm | A LiNGAM estimator that finds the causal order one variable at a time with independence measures. | no | stub | unchecked |

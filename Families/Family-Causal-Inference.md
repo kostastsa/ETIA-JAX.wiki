@@ -13,7 +13,7 @@ This section is not written yet.
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Adjustment sets](Adjustment-Sets) | concept | Sets of covariates that give an unbiased estimate of a causal effect by adjustment (back-door and generalized criteria). | planned (inc. 10) | stub | unchecked |
 | [Bootstrap edge confidence](Bootstrap-Edge-Confidence) | procedure | The frequency of each edge and mark over bootstrap samples, as a confidence measure. | planned (inc. 10) | stub | unchecked |

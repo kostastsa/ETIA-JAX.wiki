@@ -15,7 +15,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 <!-- members -->
 ### Discrete
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Chi-square test](Chi-Square-Test) | CI test | A test of conditional independence of discrete variables with the Pearson chi-square statistic in each stratum of Z. | done (inc. 2) | stub | unchecked |
 | [[CMIsymb]] | CI test | A test of zero conditional mutual information of symbolic (discrete) variables, with a permutation null (tigramite). | done (inc. 2) | stub | unchecked |
@@ -24,7 +24,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ### Gaussian
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Fisher z test](FisherZ) | CI test | A test of zero partial correlation with the Fisher z transform, for linear-Gaussian data. | done (inc. 2) | draft | unchecked |
 | [[ParCorr]] | CI test | A test of zero partial correlation with a Student t distribution (tigramite). | done (inc. 2) | stub | unchecked |
@@ -33,7 +33,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ### Mixed
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [Conditional Gaussian LRT](CG-LRT) | CI test | A likelihood-ratio test for mixed data under the conditional Gaussian model (Tetrad). | done (inc. 2) | stub | unchecked |
 | [Degenerate Gaussian LRT](DG-LRT) | CI test | A likelihood-ratio test for mixed data that embeds the discrete variables as indicators in a Gaussian model (Tetrad). | done (inc. 2) | stub | unchecked |
@@ -41,7 +41,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ### Nonparametric
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[CCI]] | CI test | The conditional correlation independence test of Tetrad, for nonlinear and non-Gaussian data. | done (inc. 2) | stub | unchecked |
 | [[CMIknn]] | CI test | A test of zero conditional mutual information with a k-nearest-neighbor estimator and a local permutation null (tigramite). | done (inc. 2) | stub | unchecked |

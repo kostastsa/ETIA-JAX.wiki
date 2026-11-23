@@ -13,7 +13,7 @@ This section is not written yet.
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[GFCI]] | algorithm | Greedy FCI: FGES gives the first skeleton and colliders, then the FCI steps make a PAG. | done (inc. 5) | stub | unchecked |
 | [[MMHC]] | algorithm | Max-min hill climbing: MMPC finds the skeleton, then a hill-climbing search orients it. | no | stub | unchecked |

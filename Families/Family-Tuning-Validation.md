@@ -13,7 +13,7 @@ This section is not written yet.
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[CausalLearner]] | procedure | The ETIA pipeline that runs the tuning and returns the selected causal graph. | planned (inc. 9) | stub | unchecked |
 | [K-fold protocol](K-Fold-Protocol) | procedure | The k-fold cross-validation protocol that OCT uses to evaluate a configuration. | planned (inc. 9) | stub | unchecked |

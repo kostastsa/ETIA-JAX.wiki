@@ -13,7 +13,7 @@ This section is not written yet.
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[DAGMA]] | algorithm | Continuous structure learning with a log-determinant acyclicity function. | no | stub | unchecked |
 | [[GOLEM]] | algorithm | A likelihood-based continuous structure learning method with soft acyclicity constraints. | no | stub | unchecked |

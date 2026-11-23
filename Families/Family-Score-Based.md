@@ -15,7 +15,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 <!-- members -->
 ### Scores
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [BDeu score](BDeu) | score | The Bayesian Dirichlet equivalent uniform score for discrete data. | done (inc. 5) | stub | unchecked |
 | [Conditional Gaussian score](CG-BIC) | score | The BIC score of the conditional Gaussian model for mixed data. | done (inc. 5) | stub | unchecked |
@@ -25,7 +25,7 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 
 ### Searches
 
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[BOSS]] | algorithm | Best order score search: a search over variable orders with grow-shrink trees. | no | stub | unchecked |
 | [[FGES]] | algorithm | Fast greedy equivalence search: add edges, then remove edges, in the space of CPDAGs. | done (inc. 5) | stub | unchecked |

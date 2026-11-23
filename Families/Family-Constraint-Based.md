@@ -31,7 +31,7 @@ All members need a CI test (see [[Family-CI-Tests]]). With a d-separation oracle
 The table comes from the status tables of the entries (`python3 _tools/wiki.py build`).
 
 <!-- members -->
-| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |
+| Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
 | [[CFCI]] | algorithm | Conservative FCI: the conservative collider rule of CPC in FCI. | done (inc. 4) | stub | unchecked |
 | [[CPC]] | algorithm | Conservative PC: orient a collider only when all the separating sets agree. | done (inc. 3) | stub | unchecked |

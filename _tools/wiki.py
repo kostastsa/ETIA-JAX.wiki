@@ -140,7 +140,7 @@ def write_if_changed(path, text):
 
 
 def member_table(entries):
-    rows = ["| Entry | Kind | Summary | In ETIA-JAX | Entry | Review |",
+    rows = ["| Entry | Kind | Summary | In ETIA-JAX | Text | Review |",
             "|---|---|---|---|---|---|"]
     for e in entries:
         rows.append(f"| {tl(e)} | {e.fields['Kind']} | {e.summary()} | "
@@ -189,7 +189,7 @@ def build(ps):
         if not es:
             continue
         lines += [f"## [[{f.title}|{f.name}]]", "",
-                  "| Entry | Group | In ETIA-JAX | Entry | Review |", "|---|---|---|---|---|"]
+                  "| Entry | Group | In ETIA-JAX | Text | Review |", "|---|---|---|---|---|"]
         lines += [f"| {tl(e)} | {e.fields.get('Group', '')} | {e.fields['In ETIA-JAX']} | "
                   f"{e.fields['Entry']} | {e.review_state()} |" for e in es]
         lines.append("")
