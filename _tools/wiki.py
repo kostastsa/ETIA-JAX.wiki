@@ -395,7 +395,9 @@ def lint(ps):
             errors.append(f"{rel}: no Summary")
         if p.meta.get("text") in ("draft", "complete"):
             for s in SECTIONS:
-                if s == "In ETIA-JAX" and kind == "concept":
+                if kind == "concept" and s in ("In ETIA-JAX", "Assumptions", "Pseudo-code"):
+                    continue
+                if kind == "procedure" and s == "Assumptions":
                     continue
                 if p.section(s) is None:
                     errors.append(f"{rel}: no section '## {s}'")

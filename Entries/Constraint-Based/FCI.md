@@ -33,7 +33,7 @@ FCI has four steps.
 3. **Possible-D-SEP.** Latent variables can make two nodes dependent given all subsets of their adjacent nodes, but independent given another set. For each edge X - Y, FCI tests the subsets of $\mathrm{Possible\text{-}D\text{-}SEP}(X, Y)$. This set uses the colliders of step 2. When a test accepts independence, FCI removes the edge. Then it sets all marks to circles again and repeats R0.
 4. **Orientation.** Apply the [[Zhang-Orientation-Rules]] R1 to R4 and R8 to R10 until no rule changes the graph. R4 uses [[Discriminating-Path]]s. R5 to R7 apply only when selection bias can exist.
 
-With the rules of Zhang, FCI is complete: each mark that is the same in all MAGs of the class is oriented (Zhang 2008).
+With the rules of Zhang, FCI is complete: each mark that is the same in all MAGs of the class is oriented (Zhang 2008a).
 
 ## Pseudo-code
 
@@ -52,7 +52,7 @@ Output: PAG G
 9   R0(G, sep)
 10  repeat
 11      apply R1, R2, R3, R4 (discriminating paths)
-12      apply R8, R9, R10                            # tails (Zhang 2008)
+12      apply R8, R9, R10                            # tails (Zhang 2008a)
 13  until no change
 14  return G
 
@@ -62,7 +62,7 @@ R0(G, sep): for each X *-* Y *-* W with X, W not adjacent:
 
 ## Properties
 
-- **Soundness and completeness.** With a CI oracle, FCI finds the correct PAG (Spirtes, Meek and Richardson 1995, Zhang 2008).
+- **Soundness and completeness.** With a CI oracle, FCI finds the correct PAG (Spirtes, Meek and Richardson 1995, Zhang 2008a).
 - **Cost.** The Possible-D-SEP step can test very many sets. For large graphs, it is the most expensive step. [[RFCI]] omits it (Colombo et al. 2012).
 - **Consistency.** FCI and RFCI are consistent for sparse high-dimensional Gaussian models (Colombo et al. 2012).
 
@@ -86,10 +86,10 @@ R0(G, sep): for each X *-* Y *-* W with X, W not adjacent:
 
 - Spirtes, P., Meek, C. and Richardson, T. (1995). Causal inference in the presence of latent variables and selection bias. In *Proceedings of the 11th Conference on Uncertainty in Artificial Intelligence (UAI)*, 499–506. [arXiv:1302.4983](https://arxiv.org/abs/1302.4983)
 - Spirtes, P., Glymour, C. and Scheines, R. (2000). *Causation, Prediction, and Search*, 2nd edition. MIT Press.
-- Zhang, J. (2008). On the completeness of orientation rules for causal discovery in the presence of latent confounders and selection bias. *Artificial Intelligence* 172(16–17): 1873–1896. [doi:10.1016/j.artint.2008.08.001](https://doi.org/10.1016/j.artint.2008.08.001)
+- Zhang, J. (2008a). On the completeness of orientation rules for causal discovery in the presence of latent confounders and selection bias. *Artificial Intelligence* 172(16–17): 1873–1896. [doi:10.1016/j.artint.2008.08.001](https://doi.org/10.1016/j.artint.2008.08.001)
 - Colombo, D., Maathuis, M. H., Kalisch, M. and Richardson, T. S. (2012). Learning high-dimensional directed acyclic graphs with latent and selection variables. *Annals of Statistics* 40(1): 294–321. [doi:10.1214/11-AOS940](https://doi.org/10.1214/11-AOS940)
 
-**Not verified.** The numbering of the rules (R0 to R10) follows Zhang (2008), but I did not read the full text of the paper. The search found only the abstract and secondary sources.
+**Not verified.** The numbering of the rules (R0 to R10) follows Zhang (2008a), but I did not read the full text of the paper. The search found only the abstract and secondary sources.
 
 ## See also
 
