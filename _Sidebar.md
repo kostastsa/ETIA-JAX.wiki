@@ -3,7 +3,7 @@
 <details>
 <summary>Foundations (16)</summary>
 
-- [[Overview|Family-Foundations]]
+- [[Overview|Foundations]]
 - [[Background knowledge|Background-Knowledge]]
 - [[Causal DAG|Causal-DAG]]
 - [[Causal Markov condition|Causal-Markov-Condition]]

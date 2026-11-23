@@ -1,22 +1,22 @@
 # Entry template
 
-Copy this text to a new page, or run `python3 _tools/wiki.py new` to make a stub. The [[Wiki-Guide]] gives the values of the status fields. [[PC]] and [[FisherZ]] are examples of full entries.
+Copy this text to a new page, or run `python3 _tools/wiki.py new` to make a stub. The [[Wiki-Guide]] gives the values of the meta data. Then run `python3 _tools/wiki.py build`. It adds the ❌ line and the status line. [[PC]] and [[FisherZ]] are examples of full entries.
 
 ````markdown
 # Full name
-
-| Field | Value |
-|---|---|
-| Family | [[Family-Name]] |
-| Group | Subgroup (optional) |
-| Kind | algorithm |
-| In ETIA-JAX | done (increment N, `etia_jax.module.function`) |
-| Entry | draft |
-| Review | unchecked |
+<!-- meta
+kind: algorithm
+group: Subgroup (optional)
+jax: done (increment N, `etia_jax.module.function`)
+text: draft
+review: unchecked
+-->
 
 ## Summary
 
 One or two sentences: what the item does and what it gives.
+
+Name is a member of the family [[Family title|Family-Name]].
 
 ## Assumptions
 
@@ -47,6 +47,8 @@ Output: ...
 - [[Other-Entry]]: the difference in one sentence.
 
 ## In ETIA-JAX
+
+(Not for a concept. The build step writes the status line here.)
 
 - **Call.** The function and its main parameters.
 - **Two modes.** The default mode and the compatibility mode, if the item has one.

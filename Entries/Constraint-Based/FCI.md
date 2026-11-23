@@ -1,16 +1,18 @@
 # FCI
+<!-- meta
+kind: algorithm
+jax: done (increment 4, `etia_jax.search.fci.fci`)
+text: draft
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Constraint-Based]] |
-| Kind | algorithm |
-| In ETIA-JAX | done (increment 4, `etia_jax.search.fci.fci`) |
-| Entry | draft |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 The fast causal inference algorithm. It finds a PAG and permits latent confounders and selection bias.
+
+FCI is a member of the family [[Constraint-based search|Family-Constraint-Based]].
 
 ## Assumptions
 
@@ -74,6 +76,8 @@ R0(G, sep): for each X *-* Y *-* W with X, W not adjacent:
 - [[SVAR-FCI]] and [[LPCMCI]]: time-series versions.
 
 ## In ETIA-JAX
+
+**Status:** done (increment 4). Code: `etia_jax.search.fci.fci`.
 
 - **Call.** `fci(ci, alpha=0.05)` returns the mark matrix of the PAG. `ci` is a CI test or the d-separation oracle.
 - **Possible-D-SEP.** The step uses only the nodes of the biconnected component of the edge (Colombo et al. 2012). For each size, it makes the subsets as one index array and tests them in batches. It stops at the first separating set.

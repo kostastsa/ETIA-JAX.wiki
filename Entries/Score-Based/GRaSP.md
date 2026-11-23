@@ -1,16 +1,20 @@
 # GRaSP
+<!-- meta
+kind: algorithm
+group: Searches
+jax: no
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Score-Based]] |
-| Group | Searches |
-| Kind | algorithm |
-| In ETIA-JAX | no |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Greedy relaxations of the sparsest permutation: a search over variable orders.
 
-This entry is a stub. The template is in [[Entry-Template]].
+This entry is a stub in the family [[Scores and score-based search|Family-Score-Based]]. The template is in [[Entry-Template]].
+
+## In ETIA-JAX
+
+**Status:** not in ETIA-JAX and not planned. ETIA does not have this item.

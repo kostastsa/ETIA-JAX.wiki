@@ -15,10 +15,10 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 <!-- members -->
 | Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
-| [[DAGMA]] | algorithm | Continuous structure learning with a log-determinant acyclicity function. | no | stub | unchecked |
-| [[GOLEM]] | algorithm | A likelihood-based continuous structure learning method with soft acyclicity constraints. | no | stub | unchecked |
-| [[NOTEARS]] | algorithm | A linear SEM fitted with an augmented Lagrangian method and the acyclicity function h(W) = tr(exp(W∘W)) - d. | in progress (inc. 7) | stub | unchecked |
-| [[SAM]] | algorithm | Structural agnostic modeling: adversarial training of one generator per variable with a sparse and acyclic graph. | in progress (inc. 7) | stub | unchecked |
+| [[DAGMA]] | algorithm | Continuous structure learning with a log-determinant acyclicity function. | no | stub | ❌ |
+| [[GOLEM]] | algorithm | A likelihood-based continuous structure learning method with soft acyclicity constraints. | no | stub | ❌ |
+| [[NOTEARS]] | algorithm | A linear SEM fitted with an augmented Lagrangian method and the acyclicity function h(W) = tr(exp(W∘W)) - d. | in progress (inc. 7) | stub | ❌ |
+| [[SAM]] | algorithm | Structural agnostic modeling: adversarial training of one generator per variable with a sparse and acyclic graph. | in progress (inc. 7) | stub | ❌ |
 <!-- /members -->
 
 ## Relations to other families

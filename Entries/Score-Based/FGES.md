@@ -1,16 +1,20 @@
 # FGES
+<!-- meta
+kind: algorithm
+group: Searches
+jax: done (increment 5, `etia_jax.search.fges.fges`)
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Score-Based]] |
-| Group | Searches |
-| Kind | algorithm |
-| In ETIA-JAX | done (increment 5, `etia_jax.search.fges.fges`) |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Fast greedy equivalence search: add edges, then remove edges, in the space of CPDAGs.
 
-This entry is a stub. The template is in [[Entry-Template]].
+This entry is a stub in the family [[Scores and score-based search|Family-Score-Based]]. The template is in [[Entry-Template]].
+
+## In ETIA-JAX
+
+**Status:** done (increment 5). Code: `etia_jax.search.fges.fges`.

@@ -6,34 +6,52 @@ This page tells how the wiki works and how to change it.
 
 | Type | Name | Folder |
 |---|---|---|
-| Entry (algorithm, CI test, score, concept, procedure) | the name of the item, for example `PC` | `Entries/<family>/` |
+| Entry (algorithm, CI test, score, procedure, concept) | the name of the item, for example `PC` | `Entries/<family>/` |
 | Family | `Family-<name>` | `Families/` |
+| Foundations (the basic concepts, not a family) | `Foundations` | `Families/` |
 | Pages for the full wiki | `Status`, `Bibliography`, `Map`, `Wiki-Guide`, `Entry-Template` | `Meta/` |
 
 GitHub uses only the file name for a link. Thus each file name must be unique in all folders. Use a dash in place of a space (`Meek-Rules`).
 
-## Links
+## Links and families
 
-- Use the wiki link format: `[[Page]]` or `[[Text|Page]]`.
+- Use the wiki link format: `[[Page]]` or `[[Text|Page]]`. In a table, use `[Text](Page)`, because the pipe of `[[Text|Page]]` breaks the table.
 - Link the first use of a concept in an entry to its page.
-- Each entry has a family. The family page shows all its members in a table.
+- The folder of an entry gives its family. The family page shows all its members in a table.
+- An entry in a family folder names its family in the text, for example "PC is a member of the family [[Constraint-based search|Family-Constraint-Based]]." The lint step checks this link. An entry in `Entries/Foundations/` has no family.
 
-## The status table
+## Data of an entry
 
-Each entry starts with a status table directly under its title:
+The data of an entry is in an HTML comment directly under the title. GitHub does not show the comment.
 
-| Field | Values |
+```markdown
+# PC
+<!-- meta
+kind: algorithm
+jax: done (increment 3, `etia_jax.search.pc`)
+text: draft
+review: unchecked
+-->
+```
+
+| Key | Values |
 |---|---|
-| Family | a link to one family page |
-| Group | optional: a subgroup of the family, for example `Gaussian` |
-| Kind | `algorithm`, `CI test`, `score`, `concept` or `procedure` |
-| In ETIA-JAX | `done (increment N, ‹module›)`, `in progress (increment N, ‹module›)`, `planned (increment N)`, `no`, or `n/a` (a concept with no code) |
-| Entry | `stub` (only a summary), `draft` (all sections, not checked) or `complete` |
-| Review | `unchecked`, or `checked by NAME, DATE, body HASH` |
+| `kind` | `algorithm`, `CI test`, `score`, `procedure` or `concept` |
+| `group` | optional: a subgroup in the family table, for example `Gaussian` |
+| `jax` | `done (increment N, ‹module›)`, `in progress (increment N, ‹module›)`, `planned (increment N)` or `no`. Only for the kinds that are not `concept`. |
+| `text` | `stub` (only a summary), `draft` (all sections, not reviewed) or `complete` |
+| `review` | `unchecked`, or `checked by NAME, DATE, body HASH` (the tool writes it) |
+
+**Concepts.** A concept (for example [[Causal-DAG]] or [[Faithfulness]]) is theory, so it has no ETIA-JAX status. When ETIA-JAX has code for a concept, the text names the module. A procedure (for example the [[Meek-Rules]]) is a step that algorithms use. Thus a procedure has a status.
+
+**Visible lines.** The `build` step writes two lines from these data. Do not edit them:
+
+- `❌ Not reviewed.` under the title, only when nobody reviewed the entry, or when the text changed after the review.
+- `Status: …` as the first line of the "In ETIA-JAX" section, only for entries with a `jax` key.
 
 ## Sections of an entry
 
-A `draft` or `complete` entry has these sections, in this sequence: Summary, Assumptions, Description, Pseudo-code, Properties, Variants (optional), In ETIA-JAX, References, See also. The [[Entry-Template]] gives the text for each section.
+A `draft` or `complete` entry has these sections, in this sequence: Summary, Assumptions, Description, Pseudo-code, Properties, Variants (optional), In ETIA-JAX (not for a concept), References, See also. The [[Entry-Template]] gives the text for each section.
 
 ## Review
 
@@ -41,10 +59,11 @@ The review tells if a person checked the text of an entry.
 
 1. Read the entry. Compare the statements with the references.
 2. Correct the text if necessary.
-3. Run `python3 _tools/wiki.py check NAME --by YOURNAME` in the wiki clone. The tool writes the date and the hash of the body into the Review field.
-4. Commit and push.
+3. Run `python3 _tools/wiki.py check NAME --by YOURNAME` in the wiki clone. The tool writes your name, the date and the hash of the text into the `review` key.
+4. Run `python3 _tools/wiki.py build`. The ❌ line goes away.
+5. Commit and push.
 
-The hash covers the text after the status table. If the text changes after the check, the [[Status]] page shows the review as `stale`. A change to the status table (for example "planned" to "done") does not make a review stale.
+The hash covers the text after the meta comment, without the generated lines. If the text changes after the review, the ❌ line comes back, and the [[Status]] page shows `❌ (stale)`. A change of the meta data (for example "planned" to "done") does not cancel a review.
 
 ## Tool
 
@@ -54,8 +73,9 @@ The wiki clone contains `_tools/wiki.py`. GitHub does not show this file as a pa
 git clone https://github.com/kostastsa/ETIA-JAX.wiki.git
 cd ETIA-JAX.wiki
 python3 _tools/wiki.py new NAME --family Family-X --kind algorithm --jax no --summary "One sentence."
-python3 _tools/wiki.py build     # makes Status, Bibliography, _Sidebar and the family tables
-python3 _tools/wiki.py lint      # finds broken links, missing fields and sections, stale reviews
+python3 _tools/wiki.py new NAME --family Foundations --kind concept --summary "One sentence."
+python3 _tools/wiki.py build     # makes Status, Bibliography, _Sidebar, the family tables and the visible lines
+python3 _tools/wiki.py lint      # finds broken links, bad data, missing sections, stale reviews
 git add -A && git commit -m "..." && git push
 ```
 

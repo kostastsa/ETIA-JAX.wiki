@@ -1,17 +1,19 @@
 # Fisher z test
+<!-- meta
+kind: CI test
+group: Gaussian
+jax: done (increment 2, `etia_jax.ci.FisherZ`)
+text: draft
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-CI-Tests]] |
-| Group | Gaussian |
-| Kind | CI test |
-| In ETIA-JAX | done (increment 2, `etia_jax.ci.FisherZ`) |
-| Entry | draft |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 A test of zero partial correlation with the Fisher z transform, for linear-Gaussian data.
+
+The Fisher z test is a member of the family [[Conditional independence tests|Family-CI-Tests]].
 
 ## Assumptions
 
@@ -62,6 +64,8 @@ Output: statistic, p-value, decision
 - [[ParCorrWLS]] uses weighted least squares residuals.
 
 ## In ETIA-JAX
+
+**Status:** done (increment 2). Code: `etia_jax.ci.FisherZ`.
 
 - **Module.** `etia_jax.ci.FisherZ(X).test(x, y, Z)` gives the statistic and the p-value. `test_batch(xs, ys, Zs)` answers many queries with one `jax.vmap` call.
 - **Origin in ETIA.** Tetrad 7.6.5 `IndTestFisherZ`. The p-values of ETIA-JAX and of ETIA agree to $10^{-6}$ (README, increment 2).

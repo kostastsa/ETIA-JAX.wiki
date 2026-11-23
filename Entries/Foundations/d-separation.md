@@ -1,15 +1,16 @@
 # d-separation
+<!-- meta
+kind: concept
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Foundations]] |
-| Kind | concept |
-| In ETIA-JAX | done (increment 1, `etia_jax.graphs.separation`) |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 A graphical criterion that tells which conditional independences a DAG implies. m-separation extends it to MAGs.
+
+ETIA-JAX has code for this concept: `etia_jax.graphs.separation`.
 
 This entry is a stub. The template is in [[Entry-Template]].

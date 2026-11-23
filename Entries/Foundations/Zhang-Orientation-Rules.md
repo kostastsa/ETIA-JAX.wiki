@@ -1,16 +1,20 @@
 # Zhang orientation rules
+<!-- meta
+kind: procedure
+group: Orientation rules
+jax: done (increment 4, `etia_jax.graphs.orientation.fci_orient`)
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Foundations]] |
-| Group | Orientation rules |
-| Kind | concept |
-| In ETIA-JAX | done (increment 4, `etia_jax.graphs.orientation.fci_orient`) |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 The rules R0 to R10 that orient the marks of a PAG. With them, FCI is complete.
 
 This entry is a stub. The template is in [[Entry-Template]].
+
+## In ETIA-JAX
+
+**Status:** done (increment 4). Code: `etia_jax.graphs.orientation.fci_orient`.

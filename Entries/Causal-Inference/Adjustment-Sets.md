@@ -1,15 +1,19 @@
 # Adjustment sets
+<!-- meta
+kind: procedure
+jax: planned (increment 10)
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Causal-Inference]] |
-| Kind | concept |
-| In ETIA-JAX | planned (increment 10) |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Sets of covariates that give an unbiased estimate of a causal effect by adjustment (back-door and generalized criteria).
 
-This entry is a stub. The template is in [[Entry-Template]].
+This entry is a stub in the family [[Causal inference|Family-Causal-Inference]]. The template is in [[Entry-Template]].
+
+## In ETIA-JAX
+
+**Status:** planned (increment 10).

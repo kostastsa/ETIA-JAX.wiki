@@ -1,16 +1,18 @@
 # PC
+<!-- meta
+kind: algorithm
+jax: done (increment 3, `etia_jax.search.pc`)
+text: draft
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Constraint-Based]] |
-| Kind | algorithm |
-| In ETIA-JAX | done (increment 3, `etia_jax.search.pc`) |
-| Entry | draft |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Find the skeleton with CI tests, orient the unshielded colliders, then apply the Meek rules. The output is a CPDAG.
+
+PC is a member of the family [[Constraint-based search|Family-Constraint-Based]].
 
 ## Assumptions
 
@@ -73,6 +75,8 @@ Output: CPDAG G
 - [[FCI]]: the same skeleton step, but with latent variables and a PAG as output.
 
 ## In ETIA-JAX
+
+**Status:** done (increment 3). Code: `etia_jax.search.pc`.
 
 - **Call.** `pc(FisherZ(X), alpha=0.05)` returns the mark matrix of the CPDAG, the skeleton with the separating sets, and the number of CI queries.
 - **Batched depths.** At the start of each depth, the search finds all possible queries of that depth. It sends them to the CI test in one batch. Then it replays the sequential logic from a cache.

@@ -1,15 +1,19 @@
 # Background knowledge
+<!-- meta
+kind: procedure
+jax: done (increment 6, `etia_jax.search.knowledge`)
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Foundations]] |
-| Kind | concept |
-| In ETIA-JAX | done (increment 6, `etia_jax.search.knowledge`) |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Required and forbidden edges, and tiers (for example time steps), that a search must obey.
 
 This entry is a stub. The template is in [[Entry-Template]].
+
+## In ETIA-JAX
+
+**Status:** done (increment 6). Code: `etia_jax.search.knowledge`.

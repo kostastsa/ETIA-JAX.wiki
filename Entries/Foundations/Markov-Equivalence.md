@@ -1,13 +1,12 @@
 # Markov equivalence
+<!-- meta
+kind: concept
+group: Equivalence classes
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Foundations]] |
-| Group | Equivalence classes |
-| Kind | concept |
-| In ETIA-JAX | n/a |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 

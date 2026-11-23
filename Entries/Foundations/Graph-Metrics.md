@@ -1,15 +1,19 @@
 # Graph metrics
+<!-- meta
+kind: procedure
+jax: done (increment 1, `etia_jax.graphs.metrics`)
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Foundations]] |
-| Kind | concept |
-| In ETIA-JAX | done (increment 1, `etia_jax.graphs.metrics`) |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Measures of the difference between an estimated graph and the correct graph, for example the structural Hamming distance.
 
 This entry is a stub. The template is in [[Entry-Template]].
+
+## In ETIA-JAX
+
+**Status:** done (increment 1). Code: `etia_jax.graphs.metrics`.

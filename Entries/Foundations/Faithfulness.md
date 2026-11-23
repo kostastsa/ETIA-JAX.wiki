@@ -1,13 +1,12 @@
 # Faithfulness
+<!-- meta
+kind: concept
+group: Assumptions
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Foundations]] |
-| Group | Assumptions |
-| Kind | concept |
-| In ETIA-JAX | n/a |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 

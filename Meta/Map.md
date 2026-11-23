@@ -39,7 +39,7 @@ flowchart LR
 ## How to read the map
 
 - **Inputs of a search.** The [[CI tests|Family-CI-Tests]] and the scores give the access to the data. Constraint-based searches use CI tests. Score-based searches use scores. Hybrid searches use both.
-- **Outputs of a search.** Each search gives a graph of the [[Foundations|Family-Foundations]]: a [[CPDAG]], a [[PAG]] or a weighted DAG.
+- **Outputs of a search.** Each search gives a graph of the [[Foundations|Foundations]]: a [[CPDAG]], a [[PAG]] or a weighted DAG.
 - **The ETIA pipeline.** ETIA selects the predictors with [[Feature selection|Family-Feature-Selection]]. Then it runs the searches with many configurations and selects one with [[OCT]]. At the end, [[Causal inference|Family-Causal-Inference]] answers questions on the selected graph.
 - **Not in ETIA.** The [[Functional causal models|Family-Functional-Models]] use the form of the equations. They can orient edges that the other families leave unoriented.
 

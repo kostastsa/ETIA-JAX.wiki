@@ -3,15 +3,38 @@
 
 Run it from any folder. It works on the wiki clone that contains this file.
 
-    python3 _tools/wiki.py build              # make Status, Bibliography, _Sidebar and the family tables
-    python3 _tools/wiki.py lint               # find broken links, missing fields, missing sections, stale reviews
-    python3 _tools/wiki.py check PC --by NAME # mark the entry PC as checked (stores the hash of the body)
+    python3 _tools/wiki.py build              # make Status, Bibliography, _Sidebar, the family tables and the status lines
+    python3 _tools/wiki.py lint               # find broken links, bad data, missing sections, stale reviews
+    python3 _tools/wiki.py check PC --by NAME # mark the entry PC as reviewed (stores the hash of the text)
     python3 _tools/wiki.py new NAME --family Family-X --kind algorithm --jax "planned (increment 8)" [--group G]
 
-An entry is a page with a status table directly under its title. The table
-has the fields of FIELDS. The body is the text after the table. The review
-hash is the hash of the body, so a change to the status table does not make
-a review stale, but a change to the text does.
+An entry is a page in Entries/<folder>/. The folder gives the family page:
+Family-<folder> if it exists, else <folder> (for example Foundations).
+
+The data of an entry is in an HTML comment directly under the title. GitHub
+does not show the comment:
+
+    # PC
+    <!-- meta
+    kind: algorithm
+    jax: done (increment 3, `etia_jax.search.pc`)
+    text: draft
+    review: unchecked
+    -->
+
+- kind:   algorithm, CI test, score, procedure, or concept.
+- group:  optional subgroup in the family table.
+- jax:    only for kinds other than concept: done/in progress (increment N, `module`),
+          planned (increment N), or no.
+- text:   stub, draft or complete.
+- review: unchecked, or "checked by NAME, DATE, body HASH".
+
+`build` writes two visible lines from these data:
+- REVIEW_LINE under the comment, only when the entry is not reviewed (or the
+  text changed after the review).
+- STATUS_LINE as the first line of the "## In ETIA-JAX" section, only for
+  entries with a jax field.
+The review hash covers the text after the comment, without these two lines.
 """
 import argparse
 import datetime
@@ -22,18 +45,25 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FIELDS = ["Family", "Group", "Kind", "In ETIA-JAX", "Entry", "Review"]
-REQUIRED = ["Family", "Kind", "In ETIA-JAX", "Entry", "Review"]
-KINDS = {"algorithm", "CI test", "score", "concept", "procedure"}
-ENTRY = {"stub", "draft", "complete"}
-JAX = re.compile(r"^(done|in progress|planned) \(increment \d+(, `[^`]+`)?\)$|^(no|n/a)( \(`[^`]+`\))?$")
+KINDS = ["algorithm", "CI test", "score", "procedure", "concept"]
+TEXT = ["complete", "draft", "stub"]
+JAX = re.compile(r"^(done|in progress) \(increment \d+, `[^`]+`\)$|^planned \(increment \d+\)$|^no$")
+JAX_ORDER = ["done", "in progress", "planned", "no"]
 REVIEW = re.compile(r"^unchecked$|^checked by (.+), (\d{4}-\d{2}-\d{2}), body ([0-9a-f]{8})$")
 SECTIONS = ["Summary", "Assumptions", "Description", "Pseudo-code", "Properties",
             "In ETIA-JAX", "References", "See also"]
+META = re.compile(r"\A(# .+\n)<!-- meta\n(.*?)\n-->\n", re.S)
+REVIEW_LINE = {"unchecked": "❌ **Not reviewed.** A person did not check this entry yet.",
+               "stale": "❌ **Not reviewed since the last change.** The text changed after the review."}
+REVIEW_LINE_RE = re.compile(r"^❌ \*\*Not reviewed[^\n]*\n\n?", re.M)
+STATUS_RE = re.compile(r"^\*\*Status:\*\*[^\n]*\n\n?", re.M)
 MDLINK = re.compile(r"\]\(([A-Za-z0-9_.-]+)(?:#[^)]*)?\)")
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
 GENERATED = {"Status", "Bibliography", "_Sidebar"}
-JAX_ORDER = ["done", "in progress", "planned", "no", "n/a"]
+SECTION_ORDER = ["Foundations", "Family-CI-Tests", "Family-Constraint-Based", "Family-Score-Based",
+                 "Family-Hybrid", "Family-Time-Series", "Family-Continuous-Optimization",
+                 "Family-Functional-Models", "Family-Feature-Selection", "Family-Tuning-Validation",
+                 "Family-Causal-Inference"]
 
 
 def blank_code(text):
@@ -49,6 +79,15 @@ def blank_code(text):
     return "\n".join(out)
 
 
+def status_line(jax):
+    state = next(s for s in JAX_ORDER if jax.startswith(s))
+    if state == "no":
+        return "**Status:** not in ETIA-JAX and not planned. ETIA does not have this item."
+    m = re.match(r"^[a-z ]+\(increment (\d+)(?:, (`[^`]+`))?\)$", jax)
+    where = f" Code: {m.group(2)}." if m.group(2) else ""
+    return f"**Status:** {state} (increment {m.group(1)}).{where}"
+
+
 class Page:
     def __init__(self, path):
         self.path = path
@@ -57,45 +96,33 @@ class Page:
         self.prose = blank_code(self.text)
         m = re.search(r"^# (.+)$", self.text, re.M)
         self.title = m.group(1).strip() if m else self.name
-        self.fields, self.table_end = self._status_table()
+        self.meta = {}
+        mm = META.match(self.text)
+        if mm:
+            for line in mm.group(2).split("\n"):
+                k, _, v = line.partition(":")
+                self.meta[k.strip()] = v.strip()
+        self.is_entry = bool(mm) and "Entries" in path.relative_to(ROOT).parts
 
-    def _status_table(self):
-        lines = self.prose.split("\n")
-        fields, start, end = {}, None, None
-        for i, line in enumerate(lines):
-            if start is None and re.match(r"\|\s*Field\s*\|\s*Value\s*\|\s*$", line):
-                start = i
-            elif start is not None:
-                if not line.startswith("|"):
-                    end = i
-                    break
-                cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                if len(cells) == 2 and not set(cells[0]) <= {"-", " "}:
-                    fields[cells[0]] = cells[1]
-        if start is None:
-            return {}, None
-        return fields, end if end is not None else len(lines)
-
-    @property
-    def is_entry(self):
-        return "Entry" in self.fields
+    def folder(self):
+        return self.path.parent.name
 
     def body(self):
-        return "\n".join(self.text.split("\n")[self.table_end:]).strip() + "\n"
+        """The text after the meta comment, without the generated lines."""
+        t = META.sub("", self.text, count=1)
+        t = REVIEW_LINE_RE.sub("", t)
+        t = STATUS_RE.sub("", t)
+        return t.strip() + "\n"
 
     def body_hash(self):
         return hashlib.sha256(self.body().encode()).hexdigest()[:8]
 
-    def family(self):
-        m = LINK.search(self.fields.get("Family", ""))
-        return m.group(1).strip() if m else None
-
     def jax_state(self):
-        v = self.fields.get("In ETIA-JAX", "")
-        return next((s for s in JAX_ORDER if v.startswith(s)), "?")
+        v = self.meta.get("jax")
+        return next((s for s in JAX_ORDER if v.startswith(s)), "?") if v else ""
 
     def review_state(self):
-        m = REVIEW.match(self.fields.get("Review", ""))
+        m = REVIEW.match(self.meta.get("review", ""))
         if not m:
             return "?"
         if not m.group(1):
@@ -109,12 +136,18 @@ class Page:
     def summary(self):
         s = self.section("Summary") or ""
         s = re.sub(r"\s+", " ", s.split("\n\n")[0]).strip()
-        s = LINK.sub(lambda m: m.group(2) or m.group(1), s).replace("|", "/")
-        return s
+        return LINK.sub(lambda m: m.group(2) or m.group(1), s).replace("|", "/")
 
 
 def pages():
     return {p.stem: Page(p) for p in sorted(ROOT.rglob("*.md")) if ".git" not in p.parts}
+
+
+def section_page(ps, folder):
+    for name in (f"Family-{folder}", folder):
+        if name in ps:
+            return ps[name]
+    return None
 
 
 def tl(page):
@@ -123,7 +156,17 @@ def tl(page):
 
 
 def short_jax(v):
-    return re.sub(r", `[^`]+`", "", v).replace("increment ", "inc. ")
+    return re.sub(r", `[^`]+`", "", v).replace("increment ", "inc. ") if v else ""
+
+
+def review_cell(e, long=False):
+    rs = e.review_state()
+    if rs == "checked":
+        if not long:
+            return ""
+        m = REVIEW.match(e.meta["review"])
+        return f"{m.group(1)}, {m.group(2)}"
+    return "❌" if rs == "unchecked" else "❌ (stale)"
 
 
 def replace_block(text, tag, new):
@@ -139,59 +182,83 @@ def write_if_changed(path, text):
         print("wrote", path.relative_to(ROOT))
 
 
+def sync_entry(e):
+    """Write the review line and the status line of an entry from its meta data."""
+    t = REVIEW_LINE_RE.sub("", e.text)
+    mm = META.match(t)
+    rs = e.review_state()
+    rest = t[mm.end():].lstrip("\n")
+    head = t[:mm.end()] + "\n" + (REVIEW_LINE[rs] + "\n\n" if rs in REVIEW_LINE else "")
+    t = head + rest
+    jax = e.meta.get("jax")
+    t = STATUS_RE.sub("", t)
+    if jax:
+        line = status_line(jax) + "\n\n"
+        m = re.search(r"^## In ETIA-JAX[ \t]*\n\n?", t, re.M)
+        if m:
+            t = t[:m.start()] + "## In ETIA-JAX\n\n" + line + t[m.end():]
+        else:
+            m = re.search(r"^## (References|See also)\b", t, re.M)
+            block = "## In ETIA-JAX\n\n" + line
+            t = t[:m.start()] + block + t[m.start():] if m else t.rstrip("\n") + "\n\n" + block.rstrip("\n") + "\n"
+    write_if_changed(e.path, t.rstrip("\n") + "\n")
+
+
 def member_table(entries):
     rows = ["| Entry | Kind | Summary | In ETIA-JAX | Text | Review |",
             "|---|---|---|---|---|---|"]
     for e in entries:
-        rows.append(f"| {tl(e)} | {e.fields['Kind']} | {e.summary()} | "
-                    f"{short_jax(e.fields['In ETIA-JAX'])} | {e.fields['Entry']} | {e.review_state()} |")
+        rows.append(f"| {tl(e)} | {e.meta['kind']} | {e.summary()} | {short_jax(e.meta.get('jax'))} | "
+                    f"{e.meta['text']} | {review_cell(e)} |")
     return "\n".join(rows)
-
-
-def by_group(entries):
-    groups = defaultdict(list)
-    for e in sorted(entries, key=lambda e: e.title.lower()):
-        groups[e.fields.get("Group", "")].append(e)
-    return groups
 
 
 def build(ps):
     entries = [p for p in ps.values() if p.is_entry]
-    fams = defaultdict(list)
     for e in entries:
-        fams[e.family()].append(e)
-    families = sorted((p for p in ps.values() if p.name.startswith("Family-")),
-                      key=lambda p: FAMILY_ORDER.index(p.name) if p.name in FAMILY_ORDER else 99)
+        sync_entry(e)
+    ps = pages()
+    entries = [p for p in ps.values() if p.is_entry]
+    groups_of = defaultdict(list)
+    for e in entries:
+        groups_of[e.folder()].append(e)
+    secs = [section_page(ps, f) for f in sorted(groups_of)]
+    secs = sorted({s.name: s for s in secs if s}.values(),
+                  key=lambda p: SECTION_ORDER.index(p.name) if p.name in SECTION_ORDER else 99)
+    members = {s.name: groups_of[s.path.stem.removeprefix("Family-")] for s in secs}
 
     # family pages: the member tables, one per group
-    for f in families:
+    for s in secs:
+        groups = defaultdict(list)
+        for e in sorted(members[s.name], key=lambda e: e.title.lower()):
+            groups[e.meta.get("group", "")].append(e)
         parts = []
-        groups = by_group(fams.get(f.name, []))
         for g in sorted(groups, key=lambda g: (g == "", g)):
             if g:
                 parts.append(f"### {g}\n")
             parts.append(member_table(groups[g]) + "\n")
-        new = replace_block(f.text, "members", "\n".join(parts).rstrip() + "\n" if parts else "No entries.\n")
-        write_if_changed(f.path, new)
+        write_if_changed(s.path, replace_block(s.text, "members", "\n".join(parts).rstrip() + "\n"))
 
     # Status
-    count = lambda key: {s: sum(1 for e in entries if key(e) == s) for s in {key(e) for e in entries}}
-    def fmt(c, order):
-        return ", ".join(f"{c[s]} {s}" for s in order if s in c)
+    def count(key, order):
+        c = defaultdict(int)
+        for e in entries:
+            c[key(e)] += 1
+        return ", ".join(f"{c[s]} {s}" for s in order if c[s])
+    with_jax = [e for e in entries if e.meta.get("jax")]
     lines = ["# Status", "",
              "This page is generated by `python3 _tools/wiki.py build`. Do not edit it.", "",
-             f"- **Entries:** {len(entries)}",
-             f"- **In ETIA-JAX:** {fmt(count(Page.jax_state), JAX_ORDER)}",
-             f"- **Entry text:** {fmt(count(lambda e: e.fields['Entry']), ['complete', 'draft', 'stub'])}",
-             f"- **Review:** {fmt(count(Page.review_state), ['checked', 'stale', 'unchecked'])}", ""]
-    for f in families:
-        es = sorted(fams.get(f.name, []), key=lambda e: (e.fields.get("Group", ""), e.title.lower()))
-        if not es:
-            continue
-        lines += [f"## [[{f.title}|{f.name}]]", "",
-                  "| Entry | Group | In ETIA-JAX | Text | Review |", "|---|---|---|---|---|"]
-        lines += [f"| {tl(e)} | {e.fields.get('Group', '')} | {e.fields['In ETIA-JAX']} | "
-                  f"{e.fields['Entry']} | {e.review_state()} |" for e in es]
+             f"- **Entries:** {len(entries)} ({len(with_jax)} with an ETIA-JAX status, "
+             f"{len(entries) - len(with_jax)} concepts)",
+             f"- **In ETIA-JAX:** {count(Page.jax_state, JAX_ORDER)}",
+             f"- **Text:** {count(lambda e: e.meta['text'], TEXT)}",
+             f"- **Review:** {count(Page.review_state, ['checked', 'stale', 'unchecked'])}", ""]
+    for s in secs:
+        es = sorted(members[s.name], key=lambda e: (e.meta.get("group", ""), e.title.lower()))
+        lines += [f"## {tl(s)}", "",
+                  "| Entry | Group | Kind | In ETIA-JAX | Text | Review |", "|---|---|---|---|---|---|"]
+        lines += [f"| {tl(e)} | {e.meta.get('group', '')} | {e.meta['kind']} | {e.meta.get('jax', '')} | "
+                  f"{e.meta['text']} | {review_cell(e, long=True)} |" for e in es]
         lines.append("")
     write_if_changed(ROOT / "Meta" / "Status.md", "\n".join(lines))
 
@@ -211,19 +278,13 @@ def build(ps):
 
     # Sidebar
     lines = ["**[[Home]]** · [[Map]] · [[Status]] · [[Guide|Wiki-Guide]]", ""]
-    for f in families:
-        es = sorted(fams.get(f.name, []), key=lambda e: e.title.lower())
-        lines += ["<details>", f"<summary>{f.title.removeprefix('Family: ')} ({len(es)})</summary>", "",
-                  f"- [[Overview|{f.name}]]"]
+    for s in secs:
+        es = sorted(members[s.name], key=lambda e: e.title.lower())
+        lines += ["<details>", f"<summary>{s.title.removeprefix('Family: ')} ({len(es)})</summary>", "",
+                  f"- [[Overview|{s.name}]]"]
         lines += [f"- [[{e.title}|{e.name}]]" for e in es]
         lines += ["", "</details>", ""]
     write_if_changed(ROOT / "_Sidebar.md", "\n".join(lines))
-
-
-FAMILY_ORDER = ["Family-Foundations", "Family-CI-Tests", "Family-Constraint-Based", "Family-Score-Based",
-                "Family-Hybrid", "Family-Time-Series", "Family-Continuous-Optimization",
-                "Family-Functional-Models", "Family-Feature-Selection", "Family-Tuning-Validation",
-                "Family-Causal-Inference"]
 
 
 def lint(ps):
@@ -231,36 +292,45 @@ def lint(ps):
     names = set(ps) | GENERATED
     for p in ps.values():
         rel = p.path.relative_to(ROOT)
-        for m in LINK.finditer(re.sub(r"`[^`\n]*`", "", p.prose)):
-            target = m.group(2) if m.group(2) else m.group(1)
-            target = target.split("#")[0].strip().replace(" ", "-")
+        prose = re.sub(r"`[^`\n]*`", "", p.prose)
+        for m in LINK.finditer(prose):
+            target = (m.group(2) or m.group(1)).split("#")[0].strip().replace(" ", "-")
             if target not in names:
                 errors.append(f"{rel}: broken link [[{m.group(0)[2:-2]}]]")
-        for m in MDLINK.finditer(re.sub(r"`[^`\n]*`", "", p.prose)):
+        for m in MDLINK.finditer(prose):
             if m.group(1) not in names:
                 errors.append(f"{rel}: broken link ({m.group(1)})")
+        if "Entries" in rel.parts and not p.is_entry:
+            errors.append(f"{rel}: no meta comment under the title")
         if not p.is_entry:
             continue
-        for f in REQUIRED:
-            if f not in p.fields:
-                errors.append(f"{rel}: no field '{f}'")
-        if p.family() not in names:
-            errors.append(f"{rel}: unknown family '{p.fields.get('Family')}'")
-        if p.fields.get("Kind") not in KINDS:
-            errors.append(f"{rel}: bad Kind '{p.fields.get('Kind')}' (use {sorted(KINDS)})")
-        if p.fields.get("Entry") not in ENTRY:
-            errors.append(f"{rel}: bad Entry '{p.fields.get('Entry')}' (use {sorted(ENTRY)})")
-        if not JAX.match(p.fields.get("In ETIA-JAX", "")):
-            errors.append(f"{rel}: bad In ETIA-JAX '{p.fields.get('In ETIA-JAX')}'")
+        sec = section_page(ps, p.folder())
+        if sec is None:
+            errors.append(f"{rel}: no family page for the folder '{p.folder()}'")
+        elif sec.name.startswith("Family-") and sec.name not in {
+                (m.group(2) or m.group(1)).strip() for m in LINK.finditer(p.prose)}:
+            errors.append(f"{rel}: the text does not link to its family [[{sec.name}]]")
+        kind = p.meta.get("kind")
+        if kind not in KINDS:
+            errors.append(f"{rel}: bad kind '{kind}' (use {KINDS})")
+        jax = p.meta.get("jax")
+        if kind == "concept" and jax:
+            errors.append(f"{rel}: a concept has no jax field")
+        if kind not in (None, "concept") and not (jax and JAX.match(jax)):
+            errors.append(f"{rel}: bad or missing jax '{jax}'")
+        if p.meta.get("text") not in TEXT:
+            errors.append(f"{rel}: bad text '{p.meta.get('text')}' (use {TEXT})")
         rs = p.review_state()
         if rs == "?":
-            errors.append(f"{rel}: bad Review '{p.fields.get('Review')}'")
+            errors.append(f"{rel}: bad review '{p.meta.get('review')}'")
         elif rs == "stale":
-            errors.append(f"{rel}: review is stale (the body changed after the check)")
+            errors.append(f"{rel}: review is stale (the text changed after the review)")
         if not p.section("Summary"):
             errors.append(f"{rel}: no Summary")
-        if p.fields.get("Entry") in ("draft", "complete"):
+        if p.meta.get("text") in ("draft", "complete"):
             for s in SECTIONS:
+                if s == "In ETIA-JAX" and kind == "concept":
+                    continue
                 if p.section(s) is None:
                     errors.append(f"{rel}: no section '## {s}'")
     for e in errors:
@@ -274,41 +344,28 @@ def check(ps, name, by):
     if not p.is_entry:
         sys.exit(f"{name} is not an entry")
     today = datetime.date.today().isoformat()
-    new = re.sub(r"^\| Review \|.*\|$", f"| Review | checked by {by}, {today}, body {p.body_hash()} |",
-                 p.text, count=1, flags=re.M)
-    p.path.write_text(new)
-    print(f"{name}: checked by {by}, {today}, body {p.body_hash()}")
-
-
-STUB = """# {title}
-
-| Field | Value |
-|---|---|
-| Family | [[{family}]] |
-{group}| Kind | {kind} |
-| In ETIA-JAX | {jax} |
-| Entry | stub |
-| Review | unchecked |
-
-## Summary
-
-{summary}
-
-This entry is a stub. The template is in [[Entry-Template]].
-"""
+    value = f"checked by {by}, {today}, body {p.body_hash()}"
+    p.path.write_text(re.sub(r"^review:.*$", f"review: {value}", p.text, count=1, flags=re.M))
+    print(f"{name}: {value}. Run build to remove the review line.")
 
 
 def new(ps, a):
     if a.name in ps:
         sys.exit(f"{a.name} exists")
-    fam = ps.get(a.family) or sys.exit(f"no family {a.family}")
+    sec = ps.get(a.family) or sys.exit(f"no family page {a.family}")
+    if (a.kind == "concept") != (a.jax is None):
+        sys.exit("give --jax for each kind except concept, and no --jax for a concept")
     folder = ROOT / "Entries" / a.family.removeprefix("Family-")
     folder.mkdir(parents=True, exist_ok=True)
-    text = STUB.format(title=a.title or a.name.replace("-", " "), family=fam.name,
-                       group=f"| Group | {a.group} |\n" if a.group else "", kind=a.kind,
-                       jax=a.jax, summary=a.summary or "No summary yet.")
-    (folder / f"{a.name}.md").write_text(text)
-    print("wrote", (folder / f"{a.name}.md").relative_to(ROOT))
+    meta = [f"kind: {a.kind}"] + ([f"group: {a.group}"] if a.group else []) + \
+           ([f"jax: {a.jax}"] if a.jax else []) + ["text: stub", "review: unchecked"]
+    fam = f" in the family [[{sec.title.removeprefix('Family: ')}|{sec.name}]]" if sec.name.startswith("Family-") else ""
+    text = (f"# {a.title or a.name.replace('-', ' ')}\n<!-- meta\n" + "\n".join(meta) + "\n-->\n\n"
+            f"## Summary\n\n{a.summary or 'No summary yet.'}\n\n"
+            f"This entry is a stub{fam}. The template is in [[Entry-Template]].\n")
+    path = folder / f"{a.name}.md"
+    path.write_text(text)
+    print("wrote", path.relative_to(ROOT), "(run build to add the generated lines)")
 
 
 def main():
@@ -321,9 +378,9 @@ def main():
     c.add_argument("--by", required=True)
     n = sub.add_parser("new")
     n.add_argument("name")
-    n.add_argument("--family", required=True)
-    n.add_argument("--kind", required=True, choices=sorted(KINDS))
-    n.add_argument("--jax", required=True)
+    n.add_argument("--family", required=True, help="Family-X, or Foundations")
+    n.add_argument("--kind", required=True, choices=KINDS)
+    n.add_argument("--jax", help="not for a concept")
     n.add_argument("--group")
     n.add_argument("--title")
     n.add_argument("--summary")

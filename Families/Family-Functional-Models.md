@@ -15,9 +15,9 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 <!-- members -->
 | Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
-| [Additive noise model](ANM) | algorithm | Orient X - Y as X -> Y when the residual of a nonlinear regression of Y on X is independent of X. | no | stub | unchecked |
-| [[DirectLiNGAM]] | algorithm | A LiNGAM estimator that finds the causal order one variable at a time with independence measures. | no | stub | unchecked |
-| [[LiNGAM]] | algorithm | Linear non-Gaussian acyclic models: independent component analysis finds a unique DAG. | no | stub | unchecked |
+| [Additive noise model](ANM) | algorithm | Orient X - Y as X -> Y when the residual of a nonlinear regression of Y on X is independent of X. | no | stub | ❌ |
+| [[DirectLiNGAM]] | algorithm | A LiNGAM estimator that finds the causal order one variable at a time with independence measures. | no | stub | ❌ |
+| [[LiNGAM]] | algorithm | Linear non-Gaussian acyclic models: independent component analysis finds a unique DAG. | no | stub | ❌ |
 <!-- /members -->
 
 ## Relations to other families

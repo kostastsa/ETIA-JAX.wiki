@@ -1,15 +1,14 @@
 # Do-calculus
+<!-- meta
+kind: concept
+text: stub
+review: unchecked
+-->
 
-| Field | Value |
-|---|---|
-| Family | [[Family-Causal-Inference]] |
-| Kind | concept |
-| In ETIA-JAX | no |
-| Entry | stub |
-| Review | unchecked |
+❌ **Not reviewed.** A person did not check this entry yet.
 
 ## Summary
 
 Three rules that transform expressions with the do operator into expressions of observational distributions.
 
-This entry is a stub. The template is in [[Entry-Template]].
+This entry is a stub in the family [[Causal inference|Family-Causal-Inference]]. The template is in [[Entry-Template]].

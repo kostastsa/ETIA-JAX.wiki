@@ -33,13 +33,13 @@ The table comes from the status tables of the entries (`python3 _tools/wiki.py b
 <!-- members -->
 | Entry | Kind | Summary | In ETIA-JAX | Text | Review |
 |---|---|---|---|---|---|
-| [[CFCI]] | algorithm | Conservative FCI: the conservative collider rule of CPC in FCI. | done (inc. 4) | stub | unchecked |
-| [[CPC]] | algorithm | Conservative PC: orient a collider only when all the separating sets agree. | done (inc. 3) | stub | unchecked |
-| [Fast adjacency search](FAS) | procedure | The skeleton step of PC: remove the edge X - Y when a CI test accepts X independent of Y given a subset of the adjacent nodes. | done (inc. 3) | stub | unchecked |
-| [[FCI]] | algorithm | The fast causal inference algorithm. It finds a PAG and permits latent confounders and selection bias. | done (inc. 4) | draft | unchecked |
-| [[FCI-Max]] | algorithm | FCI with the Max-P rule for the colliders. | done (inc. 4) | stub | unchecked |
-| [[PC]] | algorithm | Find the skeleton with CI tests, orient the unshielded colliders, then apply the Meek rules. The output is a CPDAG. | done (inc. 3) | draft | unchecked |
-| [[RFCI]] | algorithm | Really fast causal inference: an FCI variant without the Possible-D-SEP step. | done (inc. 4) | stub | unchecked |
+| [[CFCI]] | algorithm | Conservative FCI: the conservative collider rule of CPC in FCI. | done (inc. 4) | stub | ❌ |
+| [[CPC]] | algorithm | Conservative PC: orient a collider only when all the separating sets agree. | done (inc. 3) | stub | ❌ |
+| [Fast adjacency search](FAS) | procedure | The skeleton step of PC: remove the edge X - Y when a CI test accepts X independent of Y given a subset of the adjacent nodes. | done (inc. 3) | stub | ❌ |
+| [[FCI]] | algorithm | The fast causal inference algorithm. It finds a PAG and permits latent confounders and selection bias. | done (inc. 4) | draft | ❌ |
+| [[FCI-Max]] | algorithm | FCI with the Max-P rule for the colliders. | done (inc. 4) | stub | ❌ |
+| [[PC]] | algorithm | Find the skeleton with CI tests, orient the unshielded colliders, then apply the Meek rules. The output is a CPDAG. | done (inc. 3) | draft | ❌ |
+| [[RFCI]] | algorithm | Really fast causal inference: an FCI variant without the Possible-D-SEP step. | done (inc. 4) | stub | ❌ |
 <!-- /members -->
 
 ## Relations to other families
