@@ -369,6 +369,8 @@ def lint(ps):
                 errors.append(f"{rel}: broken link ({m.group(1)})")
         if "Entries" in rel.parts and not p.is_entry:
             errors.append(f"{rel}: no meta comment under the title")
+        if "Entries" not in rel.parts and p.meta.get("kind"):
+            errors.append(f"{rel}: an entry outside Entries/ (a rename in the web UI moves the file to the root folder)")
         if not p.is_entry:
             continue
         sec = section_page(ps, p.folder())
