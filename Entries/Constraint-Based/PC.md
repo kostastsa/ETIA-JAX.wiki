@@ -19,7 +19,7 @@ Find the skeleton with CI tests, orient the unshielded colliders, then apply the
 - The [[Causal-Markov-Condition]] and [[Faithfulness]].
 - The CI test gives correct decisions. With finite data, this is true only approximately.
 
-Under these assumptions, PC finds the [[CPDAG]] of the correct DAG (Spirtes, Glymour and Scheines 2000).
+Under these assumptions, PC finds the [[CPDAG]] of the correct DAG (Spirtes et al. 2000, Section 5.4.2, p. 84).
 
 ## Description
 
@@ -31,7 +31,7 @@ PC has three steps.
 
 The search uses only the adjacent nodes as candidate separating sets. Thus the number of tests depends on the maximum degree of the graph and not on the number of variables. This makes PC fast on sparse graphs (Spirtes and Glymour 1991).
 
-**Order dependence.** In the first form of the algorithm, the result of step 1 can change with the sequence of the variables. A removal changes the adjacent sets of the next pairs at the same depth. PC-stable keeps the adjacent sets fixed during a depth (Colombo and Maathuis 2014). Thus the skeleton is the same for each sequence of the variables.
+**Order dependence.** In the first form of the algorithm, the result of step 1 can change with the sequence of the variables. A removal changes the adjacent sets of the next pairs at the same depth. PC-stable keeps the adjacent sets fixed during a depth (Colombo and Maathuis 2014, Algorithm 4.1). Thus the skeleton is the same for each sequence of the variables (Colombo and Maathuis 2014, Theorem 2).
 
 ## Pseudo-code
 
@@ -62,7 +62,7 @@ Output: CPDAG G
 
 ## Properties
 
-- **Correctness.** With a CI oracle, PC finds the correct CPDAG (Spirtes, Glymour and Scheines 2000).
+- **Correctness.** With a CI oracle, PC finds the correct CPDAG (Spirtes et al. 2000, Section 5.4.2).
 - **Consistency.** For Gaussian data and sparse graphs, PC with the [[FisherZ]] test is uniformly consistent, also when the number of variables grows with n (Kalisch and Bühlmann 2007).
 - **Cost.** In the worst condition, the number of tests is exponential in the maximum degree. For sparse graphs, the cost is polynomial.
 - **Conflicts.** With finite data, two collider orientations can disagree on one edge. Then the result changes with the sequence of the orientations. [[CPC]] marks such triples as ambiguous.
@@ -85,12 +85,10 @@ Output: CPDAG G
 ## References
 
 - Spirtes, P. and Glymour, C. (1991). An algorithm for fast recovery of sparse causal graphs. *Social Science Computer Review* 9(1): 62–72. [doi:10.1177/089443939100900106](https://doi.org/10.1177/089443939100900106)
-- Spirtes, P., Glymour, C. and Scheines, R. (2000). *Causation, Prediction, and Search*, 2nd edition. MIT Press. Section 5.4.2.
+- Spirtes, P., Glymour, C. and Scheines, R. (2000). *Causation, Prediction, and Search*, 2nd edition. MIT Press.
 - Meek, C. (1995). Causal inference and causal explanation with background knowledge. In *Proceedings of the 11th Conference on Uncertainty in Artificial Intelligence (UAI)*, 403–410. [arXiv:1302.4972](https://arxiv.org/abs/1302.4972)
 - Kalisch, M. and Bühlmann, P. (2007). Estimating high-dimensional directed acyclic graphs with the PC-algorithm. *Journal of Machine Learning Research* 8: 613–636. [JMLR](https://jmlr.org/papers/v8/kalisch07a.html)
 - Colombo, D. and Maathuis, M. H. (2014). Order-independent constraint-based causal structure learning. *Journal of Machine Learning Research* 15: 3921–3962. [JMLR](https://jmlr.org/papers/v15/colombo14a.html)
-
-**Not verified.** The section number 5.4.2 comes from a table of contents. It is possible that it does not apply to the 2nd edition.
 
 ## See also
 

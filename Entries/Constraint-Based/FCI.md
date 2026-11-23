@@ -26,7 +26,7 @@ The output of FCI is a [[PAG]]. A PAG represents the Markov equivalence class of
 - an arrowhead or a tail, when all MAGs in the class have this mark.
 - a circle, when the class contains MAGs with an arrowhead and MAGs with a tail at this mark.
 
-FCI has four steps.
+FCI has four steps (Spirtes et al. 2000, Section 6.7, p. 138).
 
 1. **First skeleton.** The [[FAS]] step of [[PC]] gives a skeleton and the separating sets. All marks are circles.
 2. **First colliders (R0).** For each unshielded triple X *-* Y *-* W, orient $X \ast\!\!\to Y \leftarrow\!\!\ast W$ when Y is not in $\mathrm{sep}(X, W)$.

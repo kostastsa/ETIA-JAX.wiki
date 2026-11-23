@@ -24,7 +24,7 @@ The **degenerate Gaussian** (DG) approach replaces each discrete variable with K
 
 The test then compares two linear Gaussian models of the embedded columns of X: X given $\{Y\} \cup Z$ against X given Z. The statistic is twice the log-likelihood difference, with a chi-square null distribution. The degrees of freedom are the difference of the numbers of parameters.
 
-**Why the embedding values do not matter.** An affine transformation of the embedded values of a discrete variable does not change the order of the DG scores (Andrews et al. 2019, Lemma 1, p. 9). Thus the choice of the indicator coding does not change the search.
+**Embedding values.** An affine change of the embedded values of a discrete variable does not change the order of the DG scores (Andrews et al. 2019, Lemma 1, p. 9). Thus the choice of the indicator coding does not change the search.
 
 ## Pseudo-code
 
