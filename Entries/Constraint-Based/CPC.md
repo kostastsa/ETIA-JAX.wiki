@@ -7,6 +7,8 @@ text: stub
 
 <sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 3) · stub</sub>
 
+❌ **Not reviewed.** A person did not check this entry yet. See the [review box](#review) at the end of the page.
+
 ## Summary
 
 Conservative PC: orient a collider only when all the separating sets agree.
