@@ -118,12 +118,11 @@
 </details>
 
 <details>
-<summary>Feature selection (5)</summary>
+<summary>Feature selection (4)</summary>
 
 - [[Overview|Family-Feature-Selection]]
 - [[FBED|FBED]]
 - [[IAMB|IAMB]]
-- [[Markov blanket|Markov-Blanket]]
 - [[Predictive models|Predictive-Models]]
 - [[SES|SES]]
 
