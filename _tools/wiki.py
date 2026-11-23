@@ -3,9 +3,10 @@
 
 Run it from any folder. It works on the wiki clone that contains this file.
 
-    python3 _tools/wiki.py build              # make Status, Bibliography, _Sidebar, the family tables and the status lines
-    python3 _tools/wiki.py lint               # find broken links, bad data, missing sections, stale reviews
-    python3 _tools/wiki.py check PC --by NAME # mark the entry PC as reviewed (stores the hash of the text)
+    python3 _tools/wiki.py build          # make Status, Bibliography, _Sidebar, the family tables and the generated lines
+    python3 _tools/wiki.py lint           # find broken links, bad data, missing sections
+    python3 _tools/wiki.py check PC       # tick the review box of PC (same as the edit in the web UI)
+    python3 _tools/wiki.py uncheck PC     # remove the tick (cancel the review)
     python3 _tools/wiki.py new NAME --family Family-X --kind algorithm --jax "planned (increment 8)" [--group G]
 
 An entry is a page in Entries/<folder>/. The folder gives the family page:
@@ -20,32 +21,33 @@ does not show the comment:
     kind: algorithm
     jax: done (increment 3, `etia_jax.search.pc`)
     text: draft
-    review: unchecked
     -->
 
-- kind:   algorithm, CI test, score, procedure, or concept.
-- group:  optional subgroup in the family table.
-- jax:    only for kinds other than concept: done/in progress (increment N, `module`),
-          planned (increment N), or no.
-- text:   stub, draft or complete.
-- review: unchecked, or "checked by NAME, DATE, body HASH".
+- title: the name in the tables and the sidebar.
+- kind:  algorithm, CI test, score, procedure, or concept.
+- group: optional subgroup in the family table.
+- jax:   only for kinds other than concept: done/in progress (increment N, `module`),
+         planned (increment N), or no.
+- text:  stub, draft or complete.
 
-`build` writes these visible lines from these data:
-- a tags line in small font (<sub>) at the top: kind, family, group, ETIA-JAX status, text.
-- REVIEW_LINE under the comment, only when the entry is not reviewed (or the
-  text changed after the review).
-- STATUS_LINE as the first line of the "## In ETIA-JAX" section, only for
-  entries with a jax field.
-Under REVIEW_LINE, `build` also writes BOX_LINE (a task-list box). When a
-reviewer changes it to "- [x]" and saves, the next `build` writes
-"checked by <author of the last commit of the file>, <date>, body <hash>"
-and removes both lines. A GitHub Action of the main repository runs `build`
-after each wiki edit (.github/workflows/wiki-review.yml).
-The review hash covers the text after the comment, without the generated lines.
+Review. The last section of each entry is "## Review" with one box (BOX_LINE).
+The box is the only record of the review: "[x]" is reviewed, "[ ]" is not.
+The tool never changes the box, so a reviewer cancels a review with one edit,
+or with "Revert" in the page history. The reviewer and the date come from Git:
+the author and the date of the commit that ticked the box. If the text changed
+after that commit, the review is "stale" (shown in the tags and the tables).
+
+`build` writes these lines (do not edit them):
+- the tags line in small font (<sub>) at the top,
+- REVIEW_LINE (red cross) under the tags, only when the box is not ticked,
+- the "**Status:**" line at the start of "## In ETIA-JAX", only for entries with jax.
+The red cross is at the top and the box at the end, so a revert of a tick and
+the build commit never change neighbor lines.
+A GitHub Action of the main repository can run `build` after each wiki edit
+(.github/workflows/wiki-review.yml).
 """
 import argparse
 import datetime
-import hashlib
 import re
 import subprocess
 import sys
@@ -57,17 +59,17 @@ KINDS = ["algorithm", "CI test", "score", "procedure", "concept"]
 TEXT = ["complete", "draft", "stub"]
 JAX = re.compile(r"^(done|in progress) \(increment \d+, `[^`]+`\)$|^planned \(increment \d+\)$|^no$")
 JAX_ORDER = ["done", "in progress", "planned", "no"]
-REVIEW = re.compile(r"^unchecked$|^checked by (.+), (\d{4}-\d{2}-\d{2}), body ([0-9a-f]{8})$")
 SECTIONS = ["Summary", "Assumptions", "Description", "Pseudo-code", "Properties",
             "In ETIA-JAX", "References", "See also"]
 META = re.compile(r"\A<!-- meta\n(.*?)\n-->\n", re.S)
 TAGS_RE = re.compile(r"^<sub>Tags: [^\n]*</sub>\n\n?", re.M)
-REVIEW_LINE = {"unchecked": "❌ **Not reviewed.** A person did not check this entry yet.",
-               "stale": "❌ **Not reviewed since the last change.** The text changed after the review."}
+REVIEW_LINE = "❌ **Not reviewed.** A person did not check this entry yet. See the [review box](#review) at the end of the page."
 REVIEW_LINE_RE = re.compile(r"^❌ \*\*Not reviewed[^\n]*\n\n?", re.M)
-BOX_LINE = "- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save."
-BOX_RE = re.compile(r"^- \[[ xX]\] \*\*Reviewed\.\*\*[^\n]*\n\n?", re.M)
+BOX_LINE = ("- [ ] **Reviewed.** After you check this entry against its references, edit this page "
+            "and change `[ ]` to `[x]` on this line. To cancel the review, change `[x]` back to `[ ]`.")
+BOX_RE = re.compile(r"^- \[[ xX]\] \*\*Reviewed\.\*\*[^\n]*$", re.M)
 TICKED_RE = re.compile(r"^- \[[xX]\] \*\*Reviewed\.\*\*", re.M)
+REVIEW_SECTION_RE = re.compile(r"^## Review[ \t]*\n(.*?)(?=^## |\Z)", re.M | re.S)
 STATUS_RE = re.compile(r"^\*\*Status:\*\*[^\n]*\n\n?", re.M)
 MDLINK = re.compile(r"\]\(([A-Za-z0-9_.-]+)(?:#[^)]*)?\)")
 LINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
@@ -89,6 +91,52 @@ def blank_code(text):
         else:
             out.append("" if fence else line)
     return "\n".join(out)
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True).stdout
+
+
+def body_of(text):
+    """The text after the meta comment, without the generated lines and the review section."""
+    t = META.sub("", text, count=1)
+    t = TAGS_RE.sub("", t)
+    t = REVIEW_LINE_RE.sub("", t)
+    t = STATUS_RE.sub("", t)
+    t = REVIEW_SECTION_RE.sub("", t)
+    return t.strip() + "\n"
+
+
+def ticked(text):
+    sec = REVIEW_SECTION_RE.search(text)
+    return bool(sec and TICKED_RE.search(sec.group(1)))
+
+
+def review_info(path, text):
+    """None if the box is not ticked. Else (reviewer, date, stale): the author and
+    date of the commit that ticked the box (the oldest commit of the latest run
+    of versions with a ticked box), and if the text changed after it."""
+    if not ticked(text):
+        return None
+    rel = str(path.relative_to(ROOT))
+    versions = []
+    log = git("log", "--follow", "--format=%x00%H%x09%an%x09%ad", "--date=short", "--name-only", "--", rel)
+    for chunk in log.split("\x00")[1:]:
+        lines = [l for l in chunk.split("\n") if l.strip()]
+        h, author, date = lines[0].split("\t")
+        versions.append((h, author, date, lines[1] if len(lines) > 1 else rel))
+    head = git("show", f"{versions[0][0]}:{versions[0][3]}") if versions else None
+    review = None
+    if head != text:                                   # changes that are not committed
+        review = (git("config", "user.name").strip() or "local", datetime.date.today().isoformat(), text)
+        if not ticked(head or ""):
+            return review[0], review[1], False
+    for h, author, date, vpath in versions:
+        vt = git("show", f"{h}:{vpath}")
+        if not ticked(vt):
+            break
+        review = (author, date, vt)
+    return review[0], review[1], body_of(review[2]) != body_of(text)
 
 
 def status_line(jax):
@@ -118,29 +166,18 @@ class Page:
     def folder(self):
         return self.path.parent.name
 
-    def body(self):
-        """The text after the meta comment, without the generated lines."""
-        t = META.sub("", self.text, count=1)
-        t = TAGS_RE.sub("", t)
-        t = REVIEW_LINE_RE.sub("", t)
-        t = BOX_RE.sub("", t)
-        t = STATUS_RE.sub("", t)
-        return t.strip() + "\n"
-
-    def body_hash(self):
-        return hashlib.sha256(self.body().encode()).hexdigest()[:8]
+    def review(self):
+        if not hasattr(self, "_review"):
+            self._review = review_info(self.path, self.text)
+        return self._review
 
     def jax_state(self):
         v = self.meta.get("jax")
         return next((s for s in JAX_ORDER if v.startswith(s)), "?") if v else ""
 
     def review_state(self):
-        m = REVIEW.match(self.meta.get("review", ""))
-        if not m:
-            return "?"
-        if not m.group(1):
-            return "unchecked"
-        return "checked" if m.group(3) == self.body_hash() else "stale"
+        r = self.review()
+        return "unchecked" if r is None else "stale" if r[2] else "checked"
 
     def section(self, title):
         m = re.search(rf"^## {re.escape(title)}\s*\n(.*?)(?=^## |\Z)", self.prose, re.M | re.S)
@@ -173,13 +210,11 @@ def short_jax(v):
 
 
 def review_cell(e, long=False):
-    rs = e.review_state()
-    if rs == "checked":
-        if not long:
-            return ""
-        m = REVIEW.match(e.meta["review"])
-        return f"{m.group(1)}, {m.group(2)}"
-    return "❌" if rs == "unchecked" else "❌ (stale)"
+    r = e.review()
+    if r is None:
+        return "❌"
+    stale = " (text changed after the review)" if r[2] else ""
+    return f"{r[0]}, {r[1]}{stale}" if long else ("changed after the review" if r[2] else "")
 
 
 def replace_block(text, tag, new):
@@ -204,18 +239,21 @@ def tags_line(e, sec):
     if e.meta.get("jax"):
         tags.append("ETIA-JAX: " + short_jax(e.meta["jax"]).replace("inc. ", "increment "))
     tags.append(e.meta.get("text", ""))
+    if e.review_state() == "stale":
+        tags.append("the text changed after the review")
     return "<sub>Tags: " + " · ".join(t for t in tags if t) + "</sub>"
 
 
 def sync_entry(e, sec):
     """Write the tags line, the review lines and the status line of an entry from its meta data."""
-    t = BOX_RE.sub("", REVIEW_LINE_RE.sub("", TAGS_RE.sub("", e.text)))
+    t = REVIEW_LINE_RE.sub("", TAGS_RE.sub("", e.text))
     mm = META.match(t)
-    rs = e.review_state()
     rest = t[mm.end():].lstrip("\n")
     head = t[:mm.end()] + "\n" + tags_line(e, sec) + "\n\n" + \
-        (REVIEW_LINE[rs] + "\n\n" + BOX_LINE + "\n\n" if rs in REVIEW_LINE else "")
+        (REVIEW_LINE + "\n\n" if e.review() is None else "")
     t = head + rest
+    if not REVIEW_SECTION_RE.search(t):                 # the box is added once, then never changed
+        t = t.rstrip("\n") + "\n\n## Review\n\n" + BOX_LINE + "\n"
     jax = e.meta.get("jax")
     t = STATUS_RE.sub("", t)
     if jax:
@@ -226,7 +264,9 @@ def sync_entry(e, sec):
         else:
             m = re.search(r"^## (References|See also)\b", t, re.M)
             block = "## In ETIA-JAX\n\n" + line
-            t = t[:m.start()] + block + t[m.start():] if m else t.rstrip("\n") + "\n\n" + block.rstrip("\n") + "\n"
+            if m is None:
+                m = re.search(r"^## Review\b", t, re.M)
+            t = t[:m.start()] + block + t[m.start():]
     write_if_changed(e.path, t.rstrip("\n") + "\n")
 
 
@@ -239,27 +279,7 @@ def member_table(entries):
     return "\n".join(rows)
 
 
-def reviewer_of(path):
-    """The author of the last commit of the file (the web editor who ticked the
-    box), or the local git user when the file has changes that are not committed."""
-    git = ["git", "-C", str(ROOT)]
-    dirty = subprocess.run(git + ["status", "--porcelain", "--", str(path)], capture_output=True, text=True).stdout
-    cmd = git + (["config", "user.name"] if dirty.strip() else ["log", "-1", "--format=%an", "--", str(path)])
-    name = subprocess.run(cmd, capture_output=True, text=True).stdout.strip()
-    return name or "unknown"
-
-
-def apply_ticks(ps):
-    """Change each ticked review box into a review record."""
-    for e in [p for p in ps.values() if p.is_entry and TICKED_RE.search(p.text)]:
-        if e.review_state() == "checked":
-            continue
-        check(ps, e.name, reviewer_of(e.path))
-
-
 def build(ps):
-    apply_ticks(ps)
-    ps = pages()
     entries = [p for p in ps.values() if p.is_entry]
     for e in entries:
         sync_entry(e, section_page(ps, e.folder()))
@@ -298,7 +318,8 @@ def build(ps):
              f"{len(entries) - len(with_jax)} concepts)",
              f"- **In ETIA-JAX:** {count(Page.jax_state, JAX_ORDER)}",
              f"- **Text:** {count(lambda e: e.meta['text'], TEXT)}",
-             f"- **Review:** {count(Page.review_state, ['checked', 'stale', 'unchecked'])}", ""]
+             f"- **Review:** {count(Page.review_state, ['checked', 'stale', 'unchecked'])} "
+             "(stale: the text changed after the review)", ""]
     for s in secs:
         es = sorted(members[s.name], key=lambda e: (e.meta.get("group", ""), e.title.lower()))
         lines += [f"## {tl(s)}", "",
@@ -363,11 +384,13 @@ def lint(ps):
             errors.append(f"{rel}: bad or missing jax '{jax}'")
         if p.meta.get("text") not in TEXT:
             errors.append(f"{rel}: bad text '{p.meta.get('text')}' (use {TEXT})")
-        rs = p.review_state()
-        if rs == "?":
-            errors.append(f"{rel}: bad review '{p.meta.get('review')}'")
-        elif rs == "stale":
-            errors.append(f"{rel}: review is stale (the text changed after the review)")
+        sec_r = REVIEW_SECTION_RE.search(p.text)
+        if not sec_r or not BOX_RE.search(sec_r.group(1)):
+            errors.append(f"{rel}: no review box in a '## Review' section (run build)")
+        elif not re.search(r"\A\s*\Z", p.text[sec_r.end():]):
+            errors.append(f"{rel}: '## Review' is not the last section")
+        if p.review_state() == "stale":
+            print(f"note: {rel}: the text changed after the review")
         if not p.section("Summary"):
             errors.append(f"{rel}: no Summary")
         if p.meta.get("text") in ("draft", "complete"):
@@ -382,14 +405,15 @@ def lint(ps):
     return 1 if errors else 0
 
 
-def check(ps, name, by):
+def set_box(ps, name, on):
     p = ps.get(name) or sys.exit(f"no page {name}")
-    if not p.is_entry:
-        sys.exit(f"{name} is not an entry")
-    today = datetime.date.today().isoformat()
-    value = f"checked by {by}, {today}, body {p.body_hash()}"
-    p.path.write_text(re.sub(r"^review:.*$", f"review: {value}", p.text, count=1, flags=re.M))
-    print(f"{name}: {value}")
+    sec = REVIEW_SECTION_RE.search(p.text) if p.is_entry else None
+    m = BOX_RE.search(p.text, sec.start()) if sec else None
+    if not m:
+        sys.exit(f"{name}: no review box (run build)")
+    line = re.sub(r"^- \[[ xX]\]", "- [x]" if on else "- [ ]", m.group(0))
+    p.path.write_text(p.text[:m.start()] + line + p.text[m.end():])
+    print(f"{name}: box {'ticked' if on else 'not ticked'}. Commit the change: the commit records the reviewer and the date.")
 
 
 def new(ps, a):
@@ -401,7 +425,7 @@ def new(ps, a):
     folder = ROOT / "Entries" / a.family.removeprefix("Family-")
     folder.mkdir(parents=True, exist_ok=True)
     meta = [f"title: {a.title or a.name.replace('-', ' ')}", f"kind: {a.kind}"] + ([f"group: {a.group}"] if a.group else []) + \
-           ([f"jax: {a.jax}"] if a.jax else []) + ["text: stub", "review: unchecked"]
+           ([f"jax: {a.jax}"] if a.jax else []) + ["text: stub"]
     fam = ""
     text = ("<!-- meta\n" + "\n".join(meta) + "\n-->\n\n"
             f"## Summary\n\n{a.summary or 'No summary yet.'}\n\n"
@@ -416,9 +440,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build")
     sub.add_parser("lint")
-    c = sub.add_parser("check")
-    c.add_argument("name")
-    c.add_argument("--by", required=True)
+    for cmd in ("check", "uncheck"):
+        sub.add_parser(cmd).add_argument("name")
     n = sub.add_parser("new")
     n.add_argument("name")
     n.add_argument("--family", required=True, help="Family-X, or Foundations")
@@ -433,8 +456,8 @@ def main():
         build(ps)
     elif a.cmd == "lint":
         sys.exit(lint(ps))
-    elif a.cmd == "check":
-        check(ps, a.name, a.by)
+    elif a.cmd in ("check", "uncheck"):
+        set_box(ps, a.name, a.cmd == "check")
     elif a.cmd == "new":
         new(ps, a)
 

@@ -28,7 +28,6 @@ title: PC
 kind: algorithm
 jax: done (increment 3, `etia_jax.search.pc`)
 text: draft
-review: unchecked
 -->
 ```
 
@@ -39,7 +38,6 @@ review: unchecked
 | `group` | optional: a subgroup in the family table, for example `Gaussian` |
 | `jax` | `done (increment N, ‹module›)`, `in progress (increment N, ‹module›)`, `planned (increment N)` or `no`. Only for the kinds that are not `concept`. |
 | `text` | `stub` (only a summary), `draft` (all sections, not reviewed) or `complete` |
-| `review` | `unchecked`, or `checked by NAME, DATE, body HASH` (the tool writes it) |
 
 **Concepts.** A concept (for example [[Causal-DAG]] or [[Faithfulness]]) is theory, so it has no ETIA-JAX status. When ETIA-JAX has code for a concept, the text names the module. A procedure (for example the [[Meek-Rules]]) is a step that algorithms use. Thus a procedure has a status.
 
@@ -47,33 +45,38 @@ review: unchecked
 
 - A tags line in small font at the top: kind, family, group, ETIA-JAX status and text state. For example: <sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 3) · draft</sub>
 
-- `❌ Not reviewed.` and the review box under the title, only when nobody reviewed the entry, or when the text changed after the review.
+- `❌ Not reviewed.` under the tags line, only when the review box is not ticked.
 - `Status: …` as the first line of the "In ETIA-JAX" section, only for entries with a `jax` key.
 
 ## Sections of an entry
 
-A `draft` or `complete` entry has these sections, in this sequence: Summary, Assumptions, Description, Pseudo-code, Properties, Variants (optional), In ETIA-JAX (not for a concept), References, See also. The [[Entry-Template]] gives the text for each section.
+A `draft` or `complete` entry has these sections, in this sequence: Summary, Assumptions, Description, Pseudo-code, Properties, Variants (optional), In ETIA-JAX (not for a concept), References, See also, Review. The build step adds the Review section with its box. The [[Entry-Template]] gives the text for each section.
 
 ## Review
 
-The review tells if a person checked the text of an entry. An entry that nobody reviewed shows a red ❌ line and a box under its title.
+The review tells if a person checked the text of an entry against its references. The last section of each entry is "Review". It contains one box. **The box is the only record of the review**:
 
-**In the web UI**
+- `- [x] **Reviewed.**` means that a person reviewed the entry.
+- `- [ ] **Reviewed.**` means that nobody reviewed the entry. The page then shows a red ❌ line at the top.
 
-1. Read the entry. Compare the statements with the references.
-2. Click **Edit**. Correct the text if necessary.
-3. On the line `- [ ] **Reviewed.** …`, change `[ ]` to `[x]`. Then click **Save page**.
-4. The GitHub Action `wiki-review` of the main repository runs `build`. It writes your name (the author of the edit), the date and the hash of the text into the `review` key. Then the ❌ line and the box go away.
+**To mark a review**
+
+1. Read the entry. Compare the statements with the references. Correct the text if necessary.
+2. Click **Edit**. In the "Review" section at the end, change `[ ]` to `[x]`. Click **Save page**.
+3. The next `build` removes the ❌ line. The [[Status]] page shows the author and the date of your edit.
+
+**To cancel a review**, do one of these steps:
+
+- Edit the page and change `[x]` back to `[ ]`.
+- Open the page history, select the edit that ticked the box, and click **Revert changes**.
+
+The tool never changes the box. It only writes the ❌ line at the top, far from the box. Thus a revert of a tick never conflicts with the changes of the tool.
+
+**Changes after a review.** If the text changes after the tick, the tags line and the [[Status]] page show "the text changed after the review". To confirm the review again, remove the tick and save, then tick the box again and save.
+
+**In the wiki clone**, `python3 _tools/wiki.py check NAME` ticks the box and `python3 _tools/wiki.py uncheck NAME` removes the tick. The commit records the reviewer and the date. Thus commit the change with your own Git name.
 
 The box on the page is not clickable, because GitHub makes task-list boxes clickable only in issues and pull requests.
-
-**In the wiki clone**
-
-1. Run `git pull --rebase`.
-2. Change the box to `[x]`, or run `python3 _tools/wiki.py check NAME --by YOURNAME`.
-3. Run `python3 _tools/wiki.py build`, then commit and push.
-
-The hash covers the text after the meta comment, without the generated lines. If the text changes after the review, the ❌ line and the box come back, and the [[Status]] page shows `❌ (stale)`. A change of the meta data (for example "planned" to "done") does not cancel a review.
 
 ## Tool
 

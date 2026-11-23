@@ -3,14 +3,11 @@ title: FCI
 kind: algorithm
 jax: done (increment 4, `etia_jax.search.fci.fci`)
 text: draft
-review: unchecked
 -->
 
 <sub>Tags: algorithm · [Constraint-based search](Family-Constraint-Based) · ETIA-JAX: done (increment 4) · draft</sub>
 
-❌ **Not reviewed.** A person did not check this entry yet.
-
-- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+❌ **Not reviewed.** A person did not check this entry yet. See the [review box](#review) at the end of the page.
 
 ## Summary
 
@@ -97,3 +94,7 @@ R0(G, sep): for each X *-* Y *-* W with X, W not adjacent:
 ## See also
 
 [[PAG]] · [[MAG]] · [[Zhang-Orientation-Rules]] · [[RFCI]] · [[GFCI]] · [[PC]]
+
+## Review
+
+- [ ] **Reviewed.** After you check this entry against its references, edit this page and change `[ ]` to `[x]` on this line. To cancel the review, change `[x]` back to `[ ]`.

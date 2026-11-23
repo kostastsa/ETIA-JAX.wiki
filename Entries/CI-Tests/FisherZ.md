@@ -4,14 +4,11 @@ kind: CI test
 group: Gaussian
 jax: done (increment 2, `etia_jax.ci.FisherZ`)
 text: draft
-review: unchecked
 -->
 
 <sub>Tags: CI test · [Conditional independence tests](Family-CI-Tests) · Gaussian · ETIA-JAX: done (increment 2) · draft</sub>
 
-❌ **Not reviewed.** A person did not check this entry yet.
-
-- [ ] **Reviewed.** To confirm the review, edit this page, change `[ ]` to `[x]` on this line, and save.
+❌ **Not reviewed.** A person did not check this entry yet. See the [review box](#review) at the end of the page.
 
 ## Summary
 
@@ -85,3 +82,7 @@ Output: statistic, p-value, decision
 ## See also
 
 [[d-separation]] · [[Faithfulness]] · [[Family-CI-Tests]]
+
+## Review
+
+- [ ] **Reviewed.** After you check this entry against its references, edit this page and change `[ ]` to `[x]` on this line. To cancel the review, change `[x]` back to `[ ]`.

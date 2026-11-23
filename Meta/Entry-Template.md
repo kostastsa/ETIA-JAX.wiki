@@ -1,4 +1,4 @@
-Copy this text to a new page, or run `python3 _tools/wiki.py new` to make a stub. The [[Wiki-Guide]] gives the values of the meta data. The file name is the page name. Then run `python3 _tools/wiki.py build`. It adds the tags line, the ❌ line and the status line. [[PC]] and [[FisherZ]] are examples of full entries.
+Copy this text to a new page, or run `python3 _tools/wiki.py new` to make a stub. The [[Wiki-Guide]] gives the values of the meta data. The file name is the page name. Then run `python3 _tools/wiki.py build`. It adds the tags line, the ❌ line, the status line and the Review section with its box. [[PC]] and [[FisherZ]] are examples of full entries.
 
 ````markdown
 <!-- meta
@@ -7,7 +7,6 @@ kind: algorithm
 group: Subgroup (optional)
 jax: done (increment N, `etia_jax.module.function`)
 text: draft
-review: unchecked
 -->
 
 ## Summary
