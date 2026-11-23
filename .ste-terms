@@ -1,0 +1,45 @@
+# Technical nouns and verbs of ETIA-JAX for the STE checker (one per line).
+size          # of a statistical test: the rejection rate under the null
+power         # of a statistical test: the rejection rate under the alternative
+conditioning  # conditioning set Z of a CI query
+logarithmic
+batched       # batched JAX call (vmap over queries)
+query
+queries
+graph
+orient
+separating     # separating set
+return         # a function returns a value
+call           # a function call
+discriminating   # discriminating path
+list             # a Java List
+fixture        # a reference file of Tetrad outputs
+accuracy       # of a search: SHD or AUROC against the correct graph
+run            # one execution of an algorithm (noun)
+setting        # the values of the parameters of a run
+training       # training epochs of SAM
+Hamming        # structural Hamming distance
+skeleton       # undirected graph of a search
+collider       # node with two arrowheads on a path
+unshielded     # triple with non-adjacent ends
+stub           # wiki entry with only a summary
+consistent     # of an estimator
+partial        # partial correlation
+zero           # the number 0
+distribution   # probability distribution
+normal         # normal distribution
+independent    # statistical independence
+variable       # random variable
+common         # common cause
+forbidden      # forbidden edge (background knowledge)
+uniformly      # uniformly consistent
+true           # of a statement
+assume         # of a model assumption
+permit         # a search permits latent variables
+link           # wiki link
+file           # computer file
+review         # check of a wiki entry by a person
+guide          # wiki guide page
+block          # code block
+reference      # bibliographic reference
+least          # least squares
